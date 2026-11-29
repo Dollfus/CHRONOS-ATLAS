@@ -59,11 +59,44 @@
 
     <p id="tarih-sonucu"></p>
     
+
+     
+<div class="harita-kontrolleri">
     
+<label for="kita-filtresi">Kıta seç:</label>
+
+<select id="kita-filtresi">
+
+    <option value="hepsi">Bütün dünya</option>
+
+    <option value="avrupa">Avrupa</option>
+
+    <option value="asya">Asya</option>
+
+    <option value="afrika">Afrika</option>
+
+    <option value="kuzey-amerika">Kuzey Amerika</option>
+
+    <option value="guney-amerika">Güney Amerika</option>
+
+    <option value="okyanusya">Okyanusya</option>
+
+    <option value="antarktika">Antarktika</option>
+
+</select>
+    
+    <button type="button" id="harita-yakinlastir">+</button>
+
+    <button type="button" id="harita-uzaklastir">−</button>
+
+    <button type="button" id="harita-sifirla">Sıfırla</button>
+
+</div>
+
     <div class="kutu">
     <object
         id="dunya-haritasi"
-        data="dunya-haritası.svg"
+        data="world-map.svg"
         type="image/svg+xml"
         width="800"
         height="400">
