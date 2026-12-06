@@ -617,11 +617,21 @@ const yollar = svgBelgesi.getElementsByTagNameNS(
     "http://www.w3.org/2000/svg",
     "path"
 );
-
+/* ufak değişiklikler */
 console.log("Namespace path sayısı:", yollar.length);
         console.log("Bulunan şekil sayısı:", yollar.length);
+        const haritadakiKodlar = [];
 
+        for (let i = 0; i < yollar.length; i++) {
+        haritadakiKodlar.push(yollar[i].getAttribute("id"));
+        }
+
+
+    console.log("Ülke kodlarının tamamı:", haritadakiKodlar.join(", "));
+    
     const ulkeBilgisi = document.getElementById("ulke-bilgisi");
+    const seciliUlkeYazisi = document.getElementById("secili-ulke");
+    const ulkeSayfasi = document.getElementById("ulke-sayfasi");
 
     let seciliYol = null;
     let seciliEskiRenk = "";
@@ -680,7 +690,14 @@ console.log("Namespace path sayısı:", yollar.length);
 
             const ulkeadi = ulkeAdiGetir(bolgeID);
 
-            ulkeBilgisi.textContent = "Seçilen Ülke: " + ulkeadi;
+            
+            seciliUlkeYazisi.textContent = "Seçilen Ülke: " + ulkeadi;
+            
+            ulkeSayfasi.href =
+            "ulke.html?ulke=" + bolgeID +
+            "&ad=" + encodeURIComponent(ulkeadi);
+
+            ulkeSayfasi.hidden = false;
 
         });
 
@@ -697,24 +714,45 @@ const orijinalGenislik = Number(viewBoxParcalari[2]);
 const orijinalYukseklik = Number(viewBoxParcalari[3]);
 
 let zoomSeviyesi = 1;
+/* haritayı sürükleme kısmı 1 */
+let suruklemeAktif = false;
+let suruklemeYapildi = false;
+
+let fareBaslangicX = 0;
+let fareBaslangicY = 0;
+
+let baslangicGorunumX = 0;
+let baslangicGorunumY = 0;
+
+let baslangicMatrisi = null;
+
+let suruklemeBaslangicX = 0;
+let suruklemeBaslangicY = 0;
 
 const yakinlastirButonu = document.getElementById("harita-yakinlastir");
 const uzaklastirButonu = document.getElementById("harita-uzaklastir");
 const sifirlaButonu = document.getElementById("harita-sifirla");
 
-function haritaZoomunuGuncelle() {
-
-    const yeniGenislik = orijinalGenislik / zoomSeviyesi;
-
-    const yeniYukseklik = orijinalYukseklik / zoomSeviyesi;
-
-    const yeniX = orijinalX + (orijinalGenislik - yeniGenislik) / 2;
-    const yeniY = orijinalY + (orijinalYukseklik - yeniYukseklik) / 2;
-
+function viewBoxGuncelle() {
     svgKok.setAttribute(
         "viewBox",
-        yeniX + " " + yeniY + " " + yeniGenislik + " " + yeniYukseklik
+        gorunumX + " " + gorunumY + " " +
+        gorunumGenislik + " " + gorunumYukseklik
     );
+}
+
+function haritaZoomunuGuncelle() {
+
+    const merkezX = gorunumX + gorunumGenislik / 2;
+    const merkezY = gorunumY + gorunumYukseklik / 2;
+
+    gorunumGenislik = orijinalGenislik / zoomSeviyesi;
+    gorunumYukseklik = orijinalYukseklik / zoomSeviyesi;
+
+    gorunumX = merkezX - gorunumGenislik / 2;
+    gorunumY = merkezY - gorunumYukseklik / 2;
+
+    viewBoxGuncelle();
 }
 
 yakinlastirButonu.addEventListener("click", function() {
@@ -745,7 +783,167 @@ sifirlaButonu.addEventListener("click", function() {
 
     zoomSeviyesi = 1;
 
-    haritaZoomunuGuncelle();
+    gorunumX = orijinalX;
+    gorunumY = orijinalY;
+
+    gorunumGenislik = orijinalGenislik;
+    gorunumYukseklik = orijinalYukseklik;
+
+    viewBoxGuncelle();
+
+});
+// haritayı sürükleme kısmı 2
+svgKok.addEventListener("pointerdown", function(event) {
+
+    if (event.button !== 0) {
+        return;
+    }
+
+    suruklemeAktif = true;
+    suruklemeYapildi = false;
+
+    fareBaslangicX = event.clientX;
+    fareBaslangicY = event.clientY;
+
+    baslangicGorunumX = gorunumX;
+    baslangicGorunumY = gorunumY;
+
+    baslangicMatrisi = svgKok.getScreenCTM().inverse();
+
+    const nokta = svgKok.createSVGPoint();
+
+    nokta.x = event.clientX;
+    nokta.y = event.clientY;
+
+    const svgKoordinati = nokta.matrixTransform(baslangicMatrisi);
+
+    suruklemeBaslangicX = svgKoordinati.x;
+    suruklemeBaslangicY = svgKoordinati.y;
+
+    event.target.setPointerCapture(event.pointerId);
+
+    svgKok.style.cursor = "grabbing";
+
+});
+svgKok.addEventListener("pointermove", function(event) {
+
+    if (!suruklemeAktif) {
+        return;
+    }
+
+    const nokta = svgKok.createSVGPoint();
+
+    nokta.x = event.clientX;
+    nokta.y = event.clientY;
+
+    const svgKoordinati = nokta.matrixTransform(baslangicMatrisi);
+
+    const farkX = svgKoordinati.x - suruklemeBaslangicX;
+    const farkY = svgKoordinati.y - suruklemeBaslangicY;
+
+    if (
+        Math.abs(event.clientX - fareBaslangicX) > 5 ||
+        Math.abs(event.clientY - fareBaslangicY) > 5
+    ) {
+        suruklemeYapildi = true;
+    }
+
+    gorunumX = baslangicGorunumX - farkX;
+    gorunumY = baslangicGorunumY - farkY;
+
+    viewBoxGuncelle();
+
+});
+
+
+function suruklemeyiBitir() {
+
+    suruklemeAktif = false;
+
+    svgKok.style.cursor = "grab";
+
+}
+
+svgKok.addEventListener("pointerup", suruklemeyiBitir);
+svgKok.addEventListener("pointercancel", suruklemeyiBitir);
+
+
+svgKok.addEventListener("click", function(event) {
+
+    if (suruklemeYapildi) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        suruklemeYapildi = false;
+
+    }
+
+}, true); 
+const kitaGruplari = {
+
+    avrupa: "ru no fr se by ua pl at hu md ro lt lv ee de bg gr al hr ch lu be nl pt es ie it dk gb is si fi sk cz ba mk rs me xk mt".split(" "),
+
+    asya: "kz uz id tl il lb ps jo ae qa kw iq om kh th la mm vn kp kr mn in bd bt np pk af tj kg tm ir sy am lk cn tw az ge ph my bn jp ye sa _ncyprus cy sg mv tr".split(" "),
+
+    afrika: "tz eh cd so ke sd td tf za ls zw bw na sn ml mr bj ne ng cm tg gh ci gn gw lr sl bf cf cg ga gq zm mw mz sz ao bi mg gm tn dz ma eg ly et dj er _somaliland ug rw ss sc st mu km cv".split(" "),
+
+    "kuzey-amerika": "ca us ht do bs gl mx pa cr ni hn sv gt bz pr jm cu tt vc lc dm".split(" "),
+
+    "guney-amerika": "ar cl fk uy br bo pe co ve gy sr ec py".split(" "),
+
+    okyanusya: "fj pg vu nc sb nz au".split(" "),
+
+    antarktika: []
+
+};
+const kitaFiltresi = document.getElementById("kita-filtresi");
+
+kitaFiltresi.addEventListener("change", function() {
+
+    const secilenKita = kitaFiltresi.value;
+
+    const secilenUlkeKodlari = kitaGruplari[secilenKita];
+
+if (
+    seciliYol !== null &&
+    secilenKita !== "hepsi" &&
+    !secilenUlkeKodlari.includes(seciliYol.getAttribute("id"))
+) {
+
+    if (seciliEskiRenk) {
+        seciliYol.style.setProperty("fill", seciliEskiRenk, seciliEskiOncelik);
+    } else {
+        seciliYol.style.removeProperty("fill");
+    }
+
+    seciliYol = null;
+    seciliEskiRenk = "";
+    seciliEskiOncelik = "";
+
+    seciliUlkeYazisi.textContent = "Henüz bir ülke seçilmedi.";
+    ulkeSayfasi.hidden = true;
+}
+
+    for (let i = 0; i < yollar.length; i++) {
+
+        const ulkeKodu = yollar[i].getAttribute("id");
+
+        
+        if (
+            secilenKita === "hepsi" ||
+            secilenUlkeKodlari.includes(ulkeKodu)
+        ) {
+
+            yollar[i].style.display = "";
+
+        } else {
+
+            yollar[i].style.display = "none";
+
+        }
+
+    }
 
 });
 });

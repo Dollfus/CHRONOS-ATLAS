@@ -224,3 +224,194 @@ body {
     outline: none;
     border-color: #77C7B7;
 }
+
+/* ulke sayfası kısımları */
+.ulke-sayfasi {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+    color: #E8F0EA;
+}
+
+.ulke-baslik {
+    background-color: #162B35;
+    border: 1px solid #365963;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.ulke-baslik h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.ulke-baslik p {
+    color: #B8C9C7;
+}
+
+.ulke-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background-color: #162B35;
+    border: 1px solid #365963;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.ulke-menu a {
+    color: #E8F0EA;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.ulke-menu a:hover {
+    background-color: #77C7B7;
+    color: #0D1B24;
+}
+
+/* burası ulke html için */
+.ulke-bolum {
+    background-color: #162B35;
+    border: 1px solid #365963;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-height: 150px;
+}
+
+.ulke-bolum h2 {
+    color: #77C7B7;
+    margin-bottom: 15px;
+}
+
+.ulke-bolum p {
+    line-height: 1.7;
+}
+
+.haritaya-don {
+    display: inline-block;
+    background-color: #77C7B7;
+    color: #0D1B24;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.haritaya-don:hover {
+    background-color: #5EAA9A;
+}
+
+@media (max-width: 600px) {
+
+    .ulke-sayfasi {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .ulke-baslik h1 {
+        font-size: 25px;
+    }
+
+    .ulke-menu {
+        gap: 5px;
+    }
+
+    .ulke-menu a {
+        padding: 9px 11px;
+    }
+
+}
+/*  genel kısmı için */
+.ulke-ozet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.bilgi-karti {
+    background-color: #203944;
+    border: 1px solid #365963;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.bilgi-karti h3 {
+    color: #77C7B7;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.bilgi-karti p {
+    color: #E8F0EA;
+    font-size: 18px;
+}
+
+.ulke-genel-aciklama {
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.ulke-genel-aciklama h3 {
+    color: #77C7B7;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+
+    .ulke-ozet-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Bayraklar ile ilgili kısım */
+.ulke-baslik-icerik {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.ulke-bayrak-alani {
+    width: 130px;
+    aspect-ratio: 3 / 2;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #203944;
+    border: 1px solid #365963;
+    border-radius: 10px;
+
+    color: #77C7B7;
+    font-size: 16px;
+}
+
+.ulke-baslik-metin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .ulke-baslik-icerik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+.bolum-aciklamasi {
+    color: #B8C9C7;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
