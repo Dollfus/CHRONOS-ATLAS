@@ -16,6 +16,65 @@ function donemAdiGetir(donemKodu) {
     }
 
 }
+// zaman çizelgesi
+const anaZamanKaydirici = document.getElementById("ana-zaman-kaydirici");
+
+const anaSeciliTarih = document.getElementById("ana-secili-tarih");
+
+const anaTarihIsaretleri = document.querySelectorAll(
+    ".zaman-cizelgesi-yillar button"
+);
+
+
+function anaTarihGuncelle(indeks) {
+
+    let yil;
+    let donem;
+
+    if (indeks < 3400) {
+
+        yil = 3400 - indeks;
+        donem = "BCE";
+
+    }
+
+    else {
+
+        yil = indeks - 3399;
+        donem = "CE";
+
+    }
+
+    tarihKutusu.value = yil;
+    donemSecimi.value = donem;
+
+    anaZamanKaydirici.value = indeks;
+
+    let tarihMetni;
+
+    if (donem === "BCE") {
+        tarihMetni = "MÖ " + yil;
+    } else {
+        tarihMetni = "MS " + yil;
+    }
+
+    anaSeciliTarih.textContent = tarihMetni;
+
+    for (let i = 0; i < anaTarihIsaretleri.length; i++) {
+
+        const butonIndeksi = Number(
+            anaTarihIsaretleri[i].getAttribute("data-index")
+        );
+
+        anaTarihIsaretleri[i].classList.toggle(
+            "aktif",
+            butonIndeksi === indeks
+        );
+
+    }
+
+}
+
 
 tarihFormu.addEventListener("submit", function(event) {
 
@@ -23,17 +82,95 @@ tarihFormu.addEventListener("submit", function(event) {
 
     const secilenYil = Number(tarihKutusu.value);
 
-    const yuzyil = Math.ceil(secilenYil / 100);
-
     const secilenDonem = donemSecimi.value;
+
+    let maksimumYil;
+
+    if (secilenDonem === "BCE") {
+        maksimumYil = 3400;
+    } else {
+        maksimumYil = 2026;
+    }
+
+    if (
+        !Number.isInteger(secilenYil) ||
+        secilenYil < 1 ||
+        secilenYil > maksimumYil
+    ) {
+
+        sonucAlani.textContent =
+            "Geçersiz tarih! MÖ 1-3400, MS 1-2024 arasında bir yıl girin.";
+
+        return;
+
+    }
+
+    let indeks;
+
+    if (secilenDonem === "BCE") {
+        indeks = 3400 - secilenYil;
+    } else {
+        indeks = 3399 + secilenYil;
+    }
+
+    anaTarihGuncelle(indeks);
+
+    const yuzyil = Math.ceil(secilenYil / 100);
 
     const donemYazisi = donemAdiGetir(secilenDonem);
 
+    const tarihMetni = secilenDonem === "BCE"
+        ? "MÖ " + secilenYil
+        : "MS " + secilenYil;
+
     sonucAlani.textContent =
-        "Seçilen tarih: " + secilenYil + " " + donemYazisi +
+        "Seçilen tarih: " + tarihMetni +
         " (" + yuzyil + ". yüzyıl)";
+
 });
 
+
+anaZamanKaydirici.addEventListener("input", function() {
+
+    const indeks = Number(anaZamanKaydirici.value);
+
+    anaTarihGuncelle(indeks);
+
+});
+
+
+for (let i = 0; i < anaTarihIsaretleri.length; i++) {
+
+    const tarihButonu = anaTarihIsaretleri[i];
+
+    tarihButonu.addEventListener("click", function() {
+
+        const indeks = Number(
+            tarihButonu.getAttribute("data-index")
+        );
+
+        anaTarihGuncelle(indeks);
+
+        const secilenYil = Number(tarihKutusu.value);
+
+        const secilenDonem = donemSecimi.value;
+
+        const yuzyil = Math.ceil(secilenYil / 100);
+
+        const tarihMetni = secilenDonem === "BCE"
+            ? "MÖ " + secilenYil
+            : "MS " + secilenYil;
+
+        sonucAlani.textContent =
+            "Seçilen tarih: " + tarihMetni +
+            " (" + yuzyil + ". yüzyıl)";
+
+    });
+
+}
+
+
+anaTarihGuncelle(5425); 
 // Komple yenilendi 
 function ulkeAdiGetir(ulkeKodu) {
 

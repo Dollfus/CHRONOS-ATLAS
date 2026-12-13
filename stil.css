@@ -415,3 +415,203 @@ body {
     line-height: 1.7;
     margin-bottom: 10px;
 }
+
+/*Tarihsel donem kısmı*/
+
+
+.ulke-tarih-kontrolu {
+    background-color: #162B35;
+    border: 1px solid #365963;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    color: #E8F0EA;
+}
+
+.ulke-tarih-kontrolu h2 {
+    color: #77C7B7;
+    margin-bottom: 12px;
+}
+
+
+.tarih-secim-alani {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+
+.tarih-form-grup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.tarih-form-grup input,
+.tarih-form-grup select {
+    width: 190px;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: #203944;
+    color: #E8F0EA;
+    border: 1px solid #365963;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+
+#ulke-tarih-uygula {
+    height: 48px;
+    padding: 0 20px;
+    background-color: #77C7B7;
+    color: #0D1B24;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+#ulke-tarih-uygula:hover {
+    background-color: #5EAA9A;
+}
+
+
+.zaman-cizelgesi {
+    background-color: #203944;
+    border: 1px solid #365963;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+
+.zaman-cizelgesi-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.zaman-cizelgesi-baslik h3 {
+    color: #77C7B7;
+    margin: 0;
+}
+
+
+#ulke-secili-tarih {
+    color: #77C7B7;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+#ulke-zaman-kaydirici {
+    display: block;
+    width: 100%;
+    margin: 18px 0;
+    cursor: pointer;
+    accent-color: #77C7B7;
+}
+
+
+.zaman-cizelgesi-aralik {
+    display: flex;
+    justify-content: space-between;
+    color: #B8C9C7;
+    font-size: 13px;
+}
+
+.zaman-kisayol-aciklamasi {
+    color: #B8C9C7;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0 12px;
+}
+
+
+.zaman-cizelgesi-yillar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+.zaman-cizelgesi-yillar button {
+    background-color: #162B35;
+    border: 1px solid #365963;
+    border-radius: 7px;
+    padding: 9px 12px;
+    color: #E8F0EA;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+.zaman-cizelgesi-yillar button:hover {
+    background-color: #77C7B7;
+    color: #0D1B24;
+}
+
+
+.zaman-cizelgesi-yillar button.aktif {
+    background-color: #77C7B7;
+    color: #0D1B24;
+    border-color: #77C7B7;
+}
+
+
+.ulke-tarih-sonucu {
+    background-color: #162B35;
+    border-left: 4px solid #77C7B7;
+    border-radius: 5px;
+    padding: 13px;
+    margin-top: 20px;
+    color: #E8F0EA;
+    line-height: 1.6;
+}
+
+
+@media (max-width: 650px) {
+
+    .tarih-secim-alani {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tarih-form-grup input,
+    .tarih-form-grup select {
+        width: 100%;
+    }
+
+    #ulke-tarih-uygula {
+        width: 100%;
+    }
+
+    .zaman-cizelgesi-yillar {
+        justify-content: flex-start;
+    }
+
+}
+
+#ana-secili-tarih {
+    color: #77C7B7;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+#ana-zaman-kaydirici {
+    display: block;
+    width: 100%;
+    margin: 18px 0;
+    cursor: pointer;
+    accent-color: #77C7B7;
+}   

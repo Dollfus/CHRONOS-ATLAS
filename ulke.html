@@ -13,8 +13,6 @@
 </head>
 
 <body>
-
-    <main class="ulke-sayfasi">
         
 <main class="ulke-sayfasi">
 
@@ -39,6 +37,139 @@
     </div>
 
 </header>
+<!-- Ülkenin inceleneceği tarihsel dönemi seçiyoruz.  yeni -->
+<section class="ulke-tarih-kontrolu">
+
+    <h2>Tarihsel Dönem</h2>
+
+    <p class="bolum-aciklamasi">
+        MÖ 3400 ile MS 2024 arasındaki tarihsel dönemleri inceleyin.
+    </p>
+
+    <!-- Yıl ve dönem seçim alanlarını oluşturuyoruz. -->
+    <div class="tarih-secim-alani">
+
+        <div class="tarih-form-grup">
+
+            <label for="ulke-tarih-yili">Yıl</label>
+
+            <input
+                type="number"
+                id="ulke-tarih-yili"
+                min="1"
+                value="2024"
+                step="1"
+                placeholder="Örneğin 1453"
+            >
+
+        </div>
+
+        <div class="tarih-form-grup">
+
+            <label for="ulke-tarih-donemi">Dönem</label>
+
+            <select id="ulke-tarih-donemi">
+
+                <option value="CE">Milattan Sonra</option>
+
+                <option value="BCE">Milattan Önce</option>
+
+            </select>
+
+        </div>
+
+        <button type="button" id="ulke-tarih-uygula">
+            Tarihi Uygula
+        </button>
+
+    </div>
+
+    <!-- Tarihsel dönemler arasında hareket edebileceğimiz zaman çizelgesini oluşturuyoruz. -->
+<div class="zaman-cizelgesi">
+
+    <div class="zaman-cizelgesi-baslik">
+
+        <h3>Zaman Çizelgesi</h3>
+
+        <!-- Seçili tarihi anlık olarak gösteriyoruz. -->
+        <output id="ulke-secili-tarih">
+            MS 2024
+        </output>
+
+    </div>
+
+    <!-- Kaydırıcı ile 5424 yıllık tarih aralığında hareket ediyoruz. -->
+    <label for="ulke-zaman-kaydirici">
+        Tarih üzerinde hareket et
+    </label>
+
+    <input
+        type="range"
+        id="ulke-zaman-kaydirici"
+        min="0"
+        max="5425"
+        step="1"
+        value="5425"
+    >
+
+    <!-- Zaman çizelgesinin başlangıç ve bitiş tarihlerini gösteriyoruz. -->
+    <div class="zaman-cizelgesi-aralik">
+        <span>MÖ 3400</span>
+        <span>MS 2026</span>
+    </div>
+
+    <p class="zaman-kisayol-aciklamasi">
+        Kaydırıcıyı hareket ettirerek yıllar arasında geçiş yapabilir
+        veya aşağıdaki tarih noktalarından birini seçebilirsiniz.
+    </p>
+
+    <!-- Önemli tarihleri tek tıklamayla seçebilmemizi sağlıyoruz. -->
+    <!-- Önemli tarihsel dönemleri hızlıca seçebilmemizi sağlıyoruz. -->
+<div class="zaman-cizelgesi-yillar">
+
+    <button type="button" data-index="0">
+        MÖ 3400 · Başlangıç
+    </button>
+
+    <button type="button" data-index="200">
+        MÖ 3200 · İlk Çağ
+    </button>
+
+    <button type="button" data-index="3774">
+        MS 375 · Orta Çağ
+    </button>
+
+    <button type="button" data-index="4852">
+        MS 1453 · Yeni Çağ
+    </button>
+
+    <button type="button" data-index="5188">
+        MS 1789 · Yakın Çağ
+    </button>
+
+    <button type="button" data-index="5425">
+        MS 2026 · Günümüz
+    </button>
+
+</div>
+
+    <!-- Seçilen tarih hakkındaki mesajı gösteriyoruz. -->
+    <p id="ulke-tarih-sonucu" class="ulke-tarih-sonucu" role="status">
+        Seçilen tarih: MS 2024
+    </p>
+
+</div>
+    <!-- Tarihsel haritaların veri kapsamı hakkında bilgi veriyoruz. -->
+    <div class="tarih-veri-uyarisi">
+
+        <p>
+            Tarihsel haritaların kapsadığı yıllar ve coğrafi ayrıntılar
+            kullanılan veri kaynaklarına göre değişebilir.
+        </p>
+
+    </div>
+
+</section>
 
     <nav class="ulke-menu">
         <a href="#genel">Genel Bilgiler</a>
