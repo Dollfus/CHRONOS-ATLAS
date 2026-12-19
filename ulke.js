@@ -14,8 +14,61 @@ if (ulkeKodu && ulkeAdi) {
     ulkeBasligi.textContent = "Ülke bilgisi bulunamadı.";
 
 }
+// yeni
 const ulkeBaskenti = document.getElementById("ulke-baskenti");
 
+if (ulkeKodu) {
+
+    fetch("http://localhost:3000/api/ulkeler")
+
+        .then(function(response) {
+
+            if (!response.ok) {
+                throw new Error("Sunucudan geçerli bir cevap alınamadı.");
+            }
+
+            return response.json();
+
+        })
+
+        .then(function(ulkeler) {
+
+            let secilenUlke = null;
+
+            for (let i = 0; i < ulkeler.length; i++) {
+
+                if (ulkeler[i].id === ulkeKodu) {
+
+                    secilenUlke = ulkeler[i];
+                    break;
+
+                }
+
+            }
+
+            if (secilenUlke) {
+
+                ulkeBasligi.textContent = secilenUlke.ad;
+
+                if (ulkeBaskenti) {
+                    ulkeBaskenti.textContent = secilenUlke.baskent;
+                }
+
+            } else {
+
+                console.warn("Seçilen ülke backend listesinde bulunamadı:", ulkeKodu);
+
+            }
+
+        })
+
+        .catch(function(error) {
+
+            console.error("Ülke bilgileri alınırken hata oluştu:", error);
+
+        });
+
+}
 if (ulkeKodu) {
     fetch("http://localhost:3000/api/ulkeler")
         .then(function(response) {
@@ -105,6 +158,124 @@ if (
         }
 
     }
+function tarihselVeriyiGetir() {
+
+    const yil = Number(ulkeTarihYili.value);
+    const donem = ulkeTarihDonemi.value;
+
+    const sorguParametreleri = new URLSearchParams({
+        ulke: ulkeKodu,
+        yil: String(yil),
+        donem: donem
+    });
+
+    fetch(
+        "http://localhost:3000/api/tarihsel-veri?" +
+        sorguParametreleri.toString()
+    )
+
+        .then(function(response) {
+
+            if (!response.ok) {
+                throw new Error("Sunucu hatası: HTTP " + response.status);
+            }
+
+            return response.json();
+
+        })
+
+        .then(function(veri) {
+
+            const tarihMetni = veri.donem === "BCE"
+                ? "MÖ " + veri.yil
+                : "MS " + veri.yil;
+
+
+            function alanGuncelle(elementId, deger) {
+
+                const alan = document.getElementById(elementId);
+
+                if (alan) {
+
+                    alan.textContent =
+                        deger || "Bu tarih için veri eklenmedi.";
+
+                }
+
+            }
+
+
+            if (!Array.isArray(veri.kayitlar)) {
+                throw new Error("Backend cevabında tarihsel kayıt listesi bulunamadı.");
+            }
+
+
+            if (veri.kayitlar.length === 0) {
+
+                alanGuncelle("ulke-baskenti", null);
+                alanGuncelle("ulke-yonetim-bicimi", null);
+                alanGuncelle("ulke-devlet-baskani", null);
+                alanGuncelle("ulke-siyasi-tarih", null);
+                alanGuncelle("ulke-ekonomik-tarih", null);
+                alanGuncelle("ulke-askeri-tarih", null);
+
+                ulkeTarihSonucu.textContent =
+                    veri.ulke + " / " + tarihMetni +
+                    " için veritabanında henüz tarihsel kayıt bulunmuyor.";
+
+                return;
+
+            }
+
+
+            const kayit = veri.kayitlar[0];
+
+
+            alanGuncelle("ulke-baskenti", kayit.baskent);
+
+            alanGuncelle(
+                "ulke-yonetim-bicimi",
+                kayit.yonetim_bicimi
+            );
+
+            alanGuncelle(
+                "ulke-devlet-baskani",
+                kayit.yonetici
+            );
+
+            alanGuncelle(
+                "ulke-siyasi-tarih",
+                kayit.siyasi_aciklama
+            );
+
+            alanGuncelle(
+                "ulke-ekonomik-tarih",
+                kayit.ekonomik_aciklama
+            );
+
+            alanGuncelle(
+                "ulke-askeri-tarih",
+                kayit.askeri_aciklama
+            );
+
+
+            ulkeTarihSonucu.textContent =
+                veri.ulke + " / " + tarihMetni +
+                ": " + kayit.siyasi_varlik +
+                " için tarihsel kayıt yüklendi.";
+
+        })
+
+        .catch(function(error) {
+
+            console.error("Tarihsel veri alınırken hata oluştu:", error);
+
+            ulkeTarihSonucu.textContent =
+                "Tarihsel veriler yüklenirken bir hata oluştu.";
+
+        });
+
+}
 
 
     ulkeTarihUygula.addEventListener("click", function() {
@@ -142,7 +313,7 @@ if (
         }
 
         tarihBilgisiniGuncelle(indeks);
-
+        tarihselVeriyiGetir();
     });
 
 
@@ -153,6 +324,11 @@ if (
         tarihBilgisiniGuncelle(indeks);
 
     });
+    zamanKaydirici.addEventListener("change", function() {
+
+            tarihselVeriyiGetir();
+
+});
 
 
     for (let i = 0; i < tarihIsaretleri.length; i++) {
@@ -166,6 +342,7 @@ if (
             );
 
             tarihBilgisiniGuncelle(indeks);
+            tarihselVeriyiGetir();
 
         });
 

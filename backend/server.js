@@ -1,8 +1,10 @@
 
-    const express = require("express");
-    const cors = require("cors");
-    const app = express();
+const express = require("express");
+const cors = require("cors");
 
+const db = require("./database");
+
+const app = express();
 
     const PORT = 3000;
     app.use(cors({
@@ -17,33 +19,69 @@
         });
     });
 
-    app.get("/api/ulkeler", function(req, res) {
-        const ulkeler = [
-            {
-                id: "tr",
-                ad: "Türkiye",
-                baskent: "Ankara"
-            },
-            {
-                id: "de",
-                ad: "Almanya",
-                baskent: "Berlin"
-            }
-        ];
+app.get("/api/ulkeler", function(req, res) {
 
-        res.json(ulkeler);
-    });
+    const ulkeler = db.prepare(
+        "SELECT id, ad, baskent FROM ulkeler"
+    ).all();
 
-    app.get("/api/tarihsel-veri", function(req, res) {
-        const ulke = req.query.ulke;
-        const yil = Number(req.query.yil);
+    res.json(ulkeler);
 
-        res.json({
-            ulke: ulke,
-            yil: yil
+});
+app.get("/api/tarihsel-veri", function(req, res) {
+
+    
+    const ulke = req.query.ulke;
+    const yil = Number(req.query.yil);
+    const donem = req.query.donem;
+
+ 
+    if (
+        !ulke ||
+        !Number.isInteger(yil) ||
+        yil < 1 ||
+        (donem !== "BCE" && donem !== "CE")
+    ) {
+
+        return res.status(400).json({
+            hata: "Geçersiz tarihsel veri isteği."
         });
+
+    }
+
+    
+    const ulkeKaydi = db.prepare(
+        "SELECT id FROM ulkeler WHERE id = ?"
+    ).get(ulke);
+
+    if (!ulkeKaydi) {
+
+        return res.status(404).json({
+            hata: "Ülke bulunamadı."
+        });
+
+    }
+
+    
+    const kayitlar = db.prepare(`
+        SELECT *
+        FROM tarihsel_veriler
+        WHERE ulke_id = ? AND yil = ? AND donem = ?
+        ORDER BY bolge, siyasi_varlik
+    `).all(ulke, yil, donem);
+
+    res.json({
+        ulke: ulke,
+        yil: yil,
+        donem: donem,
+        kayitlar: kayitlar
     });
 
-    app.listen(PORT, function() {
-        console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor.`);
-    });
+});
+
+
+app.listen(PORT, function() {
+
+    console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor.`);
+
+});
