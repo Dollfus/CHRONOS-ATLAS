@@ -1,189 +1,383 @@
+
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
-    <script src="script.js" defer></script>
+
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="stil.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <meta name="description" content="Chronos Atlas ile dünya tarihini ve tarihsel dönemleri keşfedin.">
+
+    <title>Chronos Atlas | Tarih Atlası</title>
+
+    <link rel="stylesheet" href="stil.css">
+
+    <script src="script.js" defer></script>
+
 </head>
+
 <body>
-   
+
+    <!-- Üst navigasyon menüsünü oluşturuyoruz. -->
+    <nav class="ust-menu">
+
+        <div class="logo">
+            CHRONOS ATLAS
+        </div>
+
+        <div class="menu-linkleri">
+
+            <a href="#anasayfa">Anasayfa</a>
+
+            <a href="#techizatlar">Teçhizatlar</a>
+
+        </div>
+
+    </nav>
 
 
-     <nav class="ust-menu">
-
-    <div class="logo">
-        CHRONOS
-    </div>
-
-    <div class="menu-linkleri">
-
-        <a href="#anasayfa">Anasayfa</a>
-
-        <a href="#techizatlar">Teçhizatlar</a>
-
-        <a href="Kurgusal Evrenler">Kurgusal Evrenler</a>
-
-    </div>
-</nav>
+    <!-- Ana sayfanın bütün içeriklerini kapsıyoruz. -->
+    <main id="anasayfa" class="ana-sayfa">
 
 
-    <h2 class="sayfa-baslik">Tarihi Keşfet</h2>
+        <!-- Kullanıcıyı karşılayan ana başlık alanı. -->
+        <section class="ana-hero">
 
+            <div class="ana-hero-icerik">
 
+                <p class="ana-hero-etiket">
+                    TARİHİN İZİNDE BİR YOLCULUK
+                </p>
 
+                <h1 class="sayfa-baslik">
+                    Dünya tarihini keşfet.
+                </h1>
 
+                <p class="ana-hero-aciklama">
+                    Geçmişin farklı dönemlerini inceleyin,
+                    ülkeleri keşfedin ve tarihin değişimini takip edin.
+                </p>
 
-   <form class="tarih-form">
-    <div class="form-grup">
-        <label for="tarih">Tarih seç:</label>
-        <input
-        type="number"
-        id="tarih"
-        placeholder="Örneğin 1923"
-        min="0"
-        max="2026"
-        required>
-    </div>
-    <div class="form-grup">
-        <label for="donem">Dönem:</label>
+                <div class="ana-hero-aralik">
+                    MÖ 3400 — MS 2026
+                </div>
 
-        <select id="donem">
-            <option value="BCE">Milattan Önce</option>
-            <option value="CE">Milattan Sonra</option>
-        </select>
-    </div>
-    <button type="submit">Haritayı göster</button>
-   </form>
+            </div>
 
-    <p id="tarih-sonucu"></p>
-<div class="zaman-cizelgesi">
-
-    <div class="zaman-cizelgesi-baslik">
-
-        <h3>Dünya Tarihi Zaman Çizelgesi</h3>
-
-        <output id="ana-secili-tarih">MS 2026</output>
-
-    </div>
-
-    <label for="ana-zaman-kaydirici">
-        Tarih üzerinde hareket et
-    </label>
-
-    <input
-        type="range"
-        id="ana-zaman-kaydirici"
-        min="0"
-        max="5425"
-        step="1"
-        value="5425"
-    >
-
-    <div class="zaman-cizelgesi-aralik">
-        <span>MÖ 3400</span>
-        <span>MS 2026</span>
-    </div>
-
-    <p class="zaman-kisayol-aciklamasi">
-        Kaydırıcıyı hareket ettirerek tarihsel dönemler arasında geçiş yapabilirsiniz.
-    </p>
-
-<div class="zaman-cizelgesi-yillar">
-
-    <button type="button" data-index="0">
-        MÖ 3400 · Başlangıç
-    </button>
-
-    <button type="button" data-index="200">
-        MÖ 3200 · İlk Çağ
-    </button>
-
-    <button type="button" data-index="3774">
-        MS 375 · Orta Çağ
-    </button>
-
-    <button type="button" data-index="4852">
-        MS 1453 · Yeni Çağ
-    </button>
-
-    <button type="button" data-index="5188">
-        MS 1789 · Yakın Çağ
-    </button>
-
-    <button type="button" data-index="5425">
-        MS 2026 · Günümüz
-    </button>
-
-</div>  
-
-</div>
-    
-
-     
-<div class="harita-kontrolleri">
-    
-<label for="kita-filtresi">Kıta seç:</label>
-
-<select id="kita-filtresi">
-
-    <option value="hepsi">Bütün dünya</option>
-
-    <option value="avrupa">Avrupa</option>
-
-    <option value="asya">Asya</option>
-
-    <option value="afrika">Afrika</option>
-
-    <option value="kuzey-amerika">Kuzey Amerika</option>
-
-    <option value="guney-amerika">Güney Amerika</option>
-
-    <option value="okyanusya">Okyanusya</option>
-
-    <option value="antarktika">Antarktika</option>
-
-</select>
-    
-    <button type="button" id="harita-yakinlastir">+</button>
-
-    <button type="button" id="harita-uzaklastir">−</button>
-
-    <button type="button" id="harita-sifirla">Sıfırla</button>
-
-</div>
-
-    <div class="kutu">
-    <object
-        id="dunya-haritasi"
-        data="world-map.svg"
-        type="image/svg+xml"
-        width="800"
-        height="400">   
-    </object>
-    </div>
-
-<div id="ulke-bilgisi">
-
-    <p id="secili-ulke">
-        Henüz bir ülke seçilmedi.
-    </p>
-
-    <a id="ulke-sayfasi" href="ulke.html" hidden>
-        Ülke sayfasını aç →
-    </a>
-
-</div>
+        </section>
 
 
 
-    <section id="techizatlar">
-    <h2>Teçhizatlar</h2>
-</section>
+        <!-- Kullanıcının incelemek istediği tarihi seçmesini sağlıyoruz. -->
+        <section class="ana-tarih-bolumu">
+
+            <div class="ana-bolum-baslik">
+
+                <p class="ana-hero-etiket">
+                    TARİHSEL SORGULAMA
+                </p>
+
+                <h2>Bir dönem seçin</h2>
+
+                <p>
+                    İncelemek istediğiniz yıl ve tarihsel dönemi belirleyin.
+                </p>
+
+            </div>
+
+
+            <form class="tarih-form">
+
+                <div class="form-grup">
+
+                    <label for="tarih">Tarih seç</label>
+
+                    <input
+                        type="number"
+                        id="tarih"
+                        placeholder="Örneğin 1923"
+                        min="1"
+                        max="3400"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-grup">
+
+                    <label for="donem">Dönem</label>
+
+                    <select id="donem">
+
+                        <option value="CE" selected>
+                            Milattan Sonra
+                        </option>
+
+                        <option value="BCE">
+                            Milattan Önce
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit">
+                    Haritayı Göster
+                </button>
+
+            </form>
+
+
+            <!-- Tarih formunun sonucunu gösteriyoruz. -->
+            <p id="tarih-sonucu" role="status"></p>
+
+        </section>
 
 
 
-    
+        <!-- Ana sayfanın zaman çizelgesini oluşturuyoruz. -->
+        <section class="zaman-cizelgesi ana-zaman-bolumu">
+
+            <div class="zaman-cizelgesi-baslik">
+
+                <div>
+
+                    <p class="ana-hero-etiket">
+                        TARİHSEL ZAMAN
+                    </p>
+
+                    <h3>Dünya Tarihi Zaman Çizelgesi</h3>
+
+                </div>
+
+                <output id="ana-secili-tarih">
+                    MS 2026
+                </output>
+
+            </div>
+
+
+            <label for="ana-zaman-kaydirici">
+                Tarih üzerinde hareket et
+            </label>
+
+            <input
+                type="range"
+                id="ana-zaman-kaydirici"
+                min="0"
+                max="5425"
+                step="1"
+                value="5425"
+            >
+
+
+            <div class="zaman-cizelgesi-aralik">
+
+                <span>MÖ 3400</span>
+
+                <span>MS 2026</span>
+
+            </div>
+
+
+            <p class="zaman-kisayol-aciklamasi">
+                Kaydırıcıyı kullanarak tarihsel dönemler arasında geçiş yapabilirsiniz.
+            </p>
+
+
+            <!-- Önemli tarihleri hızlı seçmek için butonlar oluşturuyoruz. -->
+            <div class="zaman-cizelgesi-yillar">
+
+                <button type="button" data-index="0">
+                    MÖ 3400 · Başlangıç
+                </button>
+
+                <button type="button" data-index="200">
+                    MÖ 3200 · İlk Çağ
+                </button>
+
+                <button type="button" data-index="3774">
+                    MS 375 · Orta Çağ
+                </button>
+
+                <button type="button" data-index="4852">
+                    MS 1453 · Yeni Çağ
+                </button>
+
+                <button type="button" data-index="5188">
+                    MS 1789 · Yakın Çağ
+                </button>
+
+                <button type="button" data-index="5425">
+                    MS 2026 · Günümüz
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Dünya haritası ve harita kontrollerini bir arada tutuyoruz. -->
+        <section class="ana-harita-bolumu">
+
+            <div class="ana-bolum-baslik">
+
+                <p class="ana-hero-etiket">
+                    COĞRAFİ KEŞİF
+                </p>
+
+                <h2>Dünya Haritası</h2>
+
+                <p>
+                    İncelemek istediğiniz bölgeyi seçin.
+                </p>
+
+            </div>
+
+
+            <!-- Kıta filtresi ve harita kontrol butonları. -->
+            <div class="harita-kontrolleri">
+
+                <label for="kita-filtresi">
+                    Kıta seç:
+                </label>
+
+                <select id="kita-filtresi">
+
+                    <option value="hepsi">Bütün dünya</option>
+
+                    <option value="avrupa">Avrupa</option>
+
+                    <option value="asya">Asya</option>
+
+                    <option value="afrika">Afrika</option>
+
+                    <option value="kuzey-amerika">Kuzey Amerika</option>
+
+                    <option value="guney-amerika">Güney Amerika</option>
+
+                    <option value="okyanusya">Okyanusya</option>
+
+                    <option value="antarktika">Antarktika</option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    id="harita-yakinlastir"
+                    aria-label="Haritayı yakınlaştır"
+                >
+                    +
+                </button>
+
+                <button
+                    type="button"
+                    id="harita-uzaklastir"
+                    aria-label="Haritayı uzaklaştır"
+                >
+                    −
+                </button>
+
+                <button
+                    type="button"
+                    id="harita-sifirla"
+                >
+                    Sıfırla
+                </button>
+
+            </div>
+
+
+            <!-- SVG dünya haritasını gösteriyoruz. -->
+            <div class="kutu">
+
+                <object
+                    id="dunya-haritasi"
+                    data="world-map.svg"
+                    type="image/svg+xml"
+                    width="800"
+                    height="400"
+                >
+                </object>
+
+            </div>
+
+
+            <!-- Seçilen ülkenin kısa bilgisini gösteriyoruz. -->
+            <div id="ulke-bilgisi">
+
+                <p id="secili-ulke" aria-live="polite">
+                    Henüz bir ülke seçilmedi.
+                </p>
+
+                <a
+                    id="ulke-sayfasi"
+                    href="ulke.html"
+                    hidden
+                >
+                    Ülke Sayfasını Aç →
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Teçhizat bölümünü gelecekteki geliştirmeler için koruyoruz. -->
+        <section id="techizatlar" class="techizat-bolumu">
+
+            <div class="ana-bolum-baslik">
+
+                <p class="ana-hero-etiket">
+                    TARİHSEL ARŞİV
+                </p>
+
+                <h2>Teçhizatlar</h2>
+
+                <p>
+                    Tarihsel dönemlerde kullanılan teçhizat ve araçlara
+                    ilişkin bilgiler bu bölümde yer alacaktır.
+                </p>
+
+            </div>
+
+
+            <div class="techizat-bilgi-karti">
+
+                <span class="techizat-simge" aria-hidden="true">
+                    ◈
+                </span>
+
+                <h3>Tarihsel Teçhizat Arşivi</h3>
+
+                <p>
+                    Bu bölümün içerikleri geliştirme aşamasındadır.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Sayfanın alt bilgi alanı. -->
+    <footer class="ana-footer">
+
+        <p>CHRONOS ATLAS</p>
+
+        <span>Dünya tarihini keşfet.</span>
+
+    </footer>
+
+
 </body>
+
 </html>

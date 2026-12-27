@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 
@@ -13,339 +14,522 @@
 </head>
 
 <body>
-        
-<main class="ulke-sayfasi">
 
-<header class="ulke-baslik">
+    <!-- Üst navigasyon menüsünü oluşturuyoruz. -->
+    <nav class="ust-menu ulke-ust-menu">
 
-    <div class="ulke-baslik-icerik">
-
-        <div id="ulke-bayragi" class="ulke-bayrak-alani">
-            Bayrak
+        <div class="logo">
+            CHRONOS ATLAS
         </div>
 
-        <div class="ulke-baslik-metin">
+        <div class="menu-linkleri">
 
-            <h1 id="ulke-adi">Ülke Bilgileri</h1>
+            <a href="index.html">Anasayfa</a>
 
-            <p id="ulke-kisa-aciklama">
-                Ülke hakkında genel bilgiler
-            </p>
+            <a href="index.html#techizatlar">Teçhizatlar</a>
 
         </div>
 
-    </div>
-
-</header>
-<!-- Ülkenin inceleneceği tarihsel dönemi seçiyoruz.  yeni -->
-<section class="ulke-tarih-kontrolu">
-
-    <h2>Tarihsel Dönem</h2>
-
-    <p class="bolum-aciklamasi">
-        MÖ 3400 ile MS 2024 arasındaki tarihsel dönemleri inceleyin.
-    </p>
-
-    <!-- Yıl ve dönem seçim alanlarını oluşturuyoruz. -->
-    <div class="tarih-secim-alani">
-
-        <div class="tarih-form-grup">
-
-            <label for="ulke-tarih-yili">Yıl</label>
-
-            <input
-                type="number"
-                id="ulke-tarih-yili"
-                min="1"
-                value="2024"
-                step="1"
-                placeholder="Örneğin 1453"
-            >
-
-        </div>
-
-        <div class="tarih-form-grup">
-
-            <label for="ulke-tarih-donemi">Dönem</label>
-
-            <select id="ulke-tarih-donemi">
-
-                <option value="CE">Milattan Sonra</option>
-
-                <option value="BCE">Milattan Önce</option>
-
-            </select>
-
-        </div>
-
-        <button type="button" id="ulke-tarih-uygula">
-            Tarihi Uygula
-        </button>
-
-    </div>
-
-    <!-- Tarihsel dönemler arasında hareket edebileceğimiz zaman çizelgesini oluşturuyoruz. -->
-<div class="zaman-cizelgesi">
-
-    <div class="zaman-cizelgesi-baslik">
-
-        <h3>Zaman Çizelgesi</h3>
-
-        <!-- Seçili tarihi anlık olarak gösteriyoruz. -->
-        <output id="ulke-secili-tarih">
-            MS 2024
-        </output>
-
-    </div>
-
-    <!-- Kaydırıcı ile 5424 yıllık tarih aralığında hareket ediyoruz. -->
-    <label for="ulke-zaman-kaydirici">
-        Tarih üzerinde hareket et
-    </label>
-
-    <input
-        type="range"
-        id="ulke-zaman-kaydirici"
-        min="0"
-        max="5425"
-        step="1"
-        value="5425"
-    >
-
-    <!-- Zaman çizelgesinin başlangıç ve bitiş tarihlerini gösteriyoruz. -->
-    <div class="zaman-cizelgesi-aralik">
-        <span>MÖ 3400</span>
-        <span>MS 2026</span>
-    </div>
-
-    <p class="zaman-kisayol-aciklamasi">
-        Kaydırıcıyı hareket ettirerek yıllar arasında geçiş yapabilir
-        veya aşağıdaki tarih noktalarından birini seçebilirsiniz.
-    </p>
-
-    <!-- Önemli tarihleri tek tıklamayla seçebilmemizi sağlıyoruz. -->
-    <!-- Önemli tarihsel dönemleri hızlıca seçebilmemizi sağlıyoruz. -->
-<div class="zaman-cizelgesi-yillar">
-
-    <button type="button" data-index="0">
-        MÖ 3400 · Başlangıç
-    </button>
-
-    <button type="button" data-index="200">
-        MÖ 3200 · İlk Çağ
-    </button>
-
-    <button type="button" data-index="3774">
-        MS 375 · Orta Çağ
-    </button>
-
-    <button type="button" data-index="4852">
-        MS 1453 · Yeni Çağ
-    </button>
-
-    <button type="button" data-index="5188">
-        MS 1789 · Yakın Çağ
-    </button>
-
-    <button type="button" data-index="5425">
-        MS 2026 · Günümüz
-    </button>
-
-</div>
-
-    <!-- Seçilen tarih hakkındaki mesajı gösteriyoruz. -->
-    <p id="ulke-tarih-sonucu" class="ulke-tarih-sonucu" role="status">
-        Seçilen tarih: MS 2024
-    </p>
-
-</div>
-    <!-- Tarihsel haritaların veri kapsamı hakkında bilgi veriyoruz. -->
-    <div class="tarih-veri-uyarisi">
-
-        <p>
-            Tarihsel haritaların kapsadığı yıllar ve coğrafi ayrıntılar
-            kullanılan veri kaynaklarına göre değişebilir.
-        </p>
-
-    </div>
-
-</section>
-
-    <nav class="ulke-menu">
-        <a href="#genel">Genel Bilgiler</a>
-        <a href="#siyaset">Siyaset</a>
-        <a href="#ekonomi">Ekonomi</a>
-        <a href="#askeri">Askerî</a>
     </nav>
 
-<section id="genel" class="ulke-bolum">
 
-    <h2>Genel Bilgiler</h2>
+    <main class="ulke-sayfasi">
 
-    <div class="ulke-ozet-grid">
+        <!-- Ülkenin bayrağını, adını ve kısa açıklamasını gösteriyoruz. -->
+        <header class="ulke-baslik">
 
-        <div class="bilgi-karti">
-            <h3>Başkent</h3>
-            <p id="ulke-baskenti">Henüz eklenmedi</p>
+            <div class="ulke-baslik-icerik">
+
+                <div id="ulke-bayragi" class="ulke-bayrak-alani">
+                    Bayrak
+                </div>
+
+                <div class="ulke-baslik-metin">
+
+                    <p class="ulke-hero-etiket">
+                        CHRONOS ATLAS / ÜLKE PROFİLİ
+                    </p>
+
+                    <h1 id="ulke-adi">Ülke Bilgileri</h1>
+
+                    <p id="ulke-kisa-aciklama">
+                        Ülke hakkında genel bilgiler
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="ulke-hero-dekoru" aria-hidden="true">
+                CHRONOS
+            </div>
+
+        </header>
+
+
+        <!-- Kullanıcının incelemek istediği tarihsel dönemi seçmesini sağlıyoruz. -->
+        <section class="ulke-tarih-kontrolu">
+
+            <div class="tarih-kontrol-baslik">
+
+                <div>
+                    <p class="ulke-hero-etiket">ZAMANSAL İNCELEME</p>
+                    <h2>Tarihsel Dönem</h2>
+
+                    <p class="bolum-aciklamasi">
+                        MÖ 3400 ile MS 2026 arasındaki tarihsel dönemleri inceleyin.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="tarih-secim-alani">
+
+                <div class="tarih-form-grup">
+
+                    <label for="ulke-tarih-yili">Yıl</label>
+
+                    <input
+                        type="number"
+                        id="ulke-tarih-yili"
+                        min="1"
+                        max="2026"
+                        value="2026"
+                        step="1"
+                        placeholder="Örneğin 1453"
+                    >
+
+                </div>
+
+
+                <div class="tarih-form-grup">
+
+                    <label for="ulke-tarih-donemi">Dönem</label>
+
+                    <select id="ulke-tarih-donemi">
+
+                        <option value="CE">Milattan Sonra</option>
+
+                        <option value="BCE">Milattan Önce</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="button" id="ulke-tarih-uygula">
+                    Tarihi Uygula
+                </button>
+
+            </div>
+
+
+            <!-- Tarihsel dönemler arasında hareket edebileceğimiz zaman çizelgesini oluşturuyoruz. -->
+            <div class="zaman-cizelgesi">
+
+                <div class="zaman-cizelgesi-baslik">
+
+                    <h3>Dünya Tarihi Zaman Çizelgesi</h3>
+
+                    <output id="ulke-secili-tarih">
+                        MS 2026
+                    </output>
+
+                </div>
+
+
+                <label for="ulke-zaman-kaydirici">
+                    Tarih üzerinde hareket et
+                </label>
+
+                <input
+                    type="range"
+                    id="ulke-zaman-kaydirici"
+                    min="0"
+                    max="5425"
+                    step="1"
+                    value="5425"
+                >
+
+
+                <div class="zaman-cizelgesi-aralik">
+
+                    <span>MÖ 3400</span>
+
+                    <span>MS 2026</span>
+
+                </div>
+
+
+                <p class="zaman-kisayol-aciklamasi">
+                    Kaydırıcıyı hareket ettirerek yıllar arasında geçiş yapabilir
+                    veya aşağıdaki tarih noktalarından birini seçebilirsiniz.
+                </p>
+
+
+                <!-- Önemli tarihsel dönemlere hızlıca ulaşılmasını sağlıyoruz. -->
+                <div class="zaman-cizelgesi-yillar">
+
+                    <button type="button" data-index="0">
+                        MÖ 3400 · Başlangıç
+                    </button>
+
+                    <button type="button" data-index="200">
+                        MÖ 3200 · İlk Çağ
+                    </button>
+
+                    <button type="button" data-index="3774">
+                        MS 375 · Orta Çağ
+                    </button>
+
+                    <button type="button" data-index="4852">
+                        MS 1453 · Yeni Çağ
+                    </button>
+
+                    <button type="button" data-index="5188">
+                        MS 1789 · Yakın Çağ
+                    </button>
+
+                    <button type="button" data-index="5425">
+                        MS 2026 · Günümüz
+                    </button>
+
+                </div>
+
+
+                <p id="ulke-tarih-sonucu" class="ulke-tarih-sonucu" role="status">
+                    Seçilen tarih: MS 2026
+                </p>
+
+            </div>
+
+
+            <!-- Tarihsel veri kaynaklarının kapsamına ilişkin bilgilendirme. -->
+            <div class="tarih-veri-uyarisi">
+
+                <p>
+                    Tarihsel haritaların kapsadığı yıllar ve coğrafi ayrıntılar
+                    kullanılan veri kaynaklarına göre değişebilir.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Ülke sayfasındaki bölümler arasında gezinme menüsü. -->
+        <nav class="ulke-menu" aria-label="Ülke bilgi bölümleri">
+
+            <a href="#genel">Genel Bilgiler</a>
+
+            <a href="#siyaset">Siyaset</a>
+
+            <a href="#ekonomi">Ekonomi</a>
+
+            <a href="#askeri">Askerî</a>
+
+        </nav>
+
+
+        <!-- Ana bilgi panelleri ve kaynak alanını bir araya getiriyoruz. -->
+        <div class="ulke-icerik-duzeni">
+
+
+            <!-- GENEL BİLGİLER -->
+            <section id="genel" class="ulke-bolum bolum-genel">
+
+                <h2>Genel Bilgiler</h2>
+
+                <p class="bolum-aciklamasi">
+                    Ülkenin coğrafi ve temel özellikleri.
+                </p>
+
+
+                <div class="ulke-ozet-grid">
+
+                    <div class="bilgi-karti">
+
+                        <h3>Başkent</h3>
+
+                        <p id="ulke-baskenti">Henüz eklenmedi</p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Nüfus</h3>
+
+                        <p id="ulke-nufusu">Henüz eklenmedi</p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Yüzölçümü</h3>
+
+                        <p id="ulke-yuzolcumu">Henüz eklenmedi</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ulke-genel-aciklama">
+
+                    <h3>Ülke Hakkında</h3>
+
+                    <p id="ulke-aciklama">
+                        Ülke hakkında genel bilgiler burada yer alacak.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SİYASİ YAPI -->
+            <section id="siyaset" class="ulke-bolum bolum-siyaset">
+
+                <h2>Siyasi Yapı</h2>
+
+                <p class="bolum-aciklamasi">
+                    Ülkenin yönetim sistemi ve siyasi organizasyonu.
+                </p>
+
+
+                <div class="ulke-ozet-grid">
+
+                    <div class="bilgi-karti">
+
+                        <h3>Yönetim Biçimi</h3>
+
+                        <p id="ulke-yonetim-bicimi">
+                            Henüz eklenmedi
+                        </p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Devlet Yapısı</h3>
+
+                        <p id="ulke-devlet-yapisi">
+                            Henüz eklenmedi
+                        </p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Devlet Başkanı</h3>
+
+                        <p id="ulke-devlet-baskani">
+                            Henüz eklenmedi
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ulke-genel-aciklama">
+
+                    <h3>Siyasi Tarih</h3>
+
+                    <p id="ulke-siyasi-tarih">
+                        Ülkenin siyasi gelişimi ve tarihsel olayları burada yer alacak.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- EKONOMİK YAPI -->
+            <section id="ekonomi" class="ulke-bolum bolum-ekonomi">
+
+                <h2>Ekonomik Yapı</h2>
+
+                <p class="bolum-aciklamasi">
+                    Ülkenin ekonomik sistemi, üretim faaliyetleri ve ticari yapısı.
+                </p>
+
+
+                <div class="ulke-ozet-grid">
+
+                    <div class="bilgi-karti">
+
+                        <h3>Para Birimi</h3>
+
+                        <p id="ulke-para-birimi">
+                            Henüz eklenmedi
+                        </p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Ekonomik Sistem</h3>
+
+                        <p id="ulke-ekonomik-sistem">
+                            Henüz eklenmedi
+                        </p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Önemli Sektörler</h3>
+
+                        <p id="ulke-sektorler">
+                            Henüz eklenmedi
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ulke-genel-aciklama">
+
+                    <h3>Ekonomik Tarih</h3>
+
+                    <p id="ulke-ekonomik-tarih">
+                        Ülkenin ekonomik gelişimi ve tarihsel değişimleri burada yer alacak.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ASKERÎ YAPI -->
+            <section id="askeri" class="ulke-bolum bolum-askeri">
+
+                <h2>Askerî Yapı</h2>
+
+                <p class="bolum-aciklamasi">
+                    Ülkenin askerî organizasyonu, kuvvetleri ve tarihsel gelişimi.
+                </p>
+
+
+                <div class="ulke-ozet-grid">
+
+                    <div class="bilgi-karti">
+
+                        <h3>Kara Kuvvetleri</h3>
+
+                        <p id="ulke-kara-kuvvetleri">
+                            Henüz bilgi eklenmedi.
+                        </p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Deniz Kuvvetleri</h3>
+
+                        <p id="ulke-deniz-kuvvetleri">
+                            Henüz bilgi eklenmedi.
+                        </p>
+
+                    </div>
+
+
+                    <div class="bilgi-karti">
+
+                        <h3>Hava Kuvvetleri</h3>
+
+                        <p id="ulke-hava-kuvvetleri">
+                            Henüz bilgi eklenmedi.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ulke-genel-aciklama">
+
+                    <h3>Askerî Tarih</h3>
+
+                    <p id="ulke-askeri-tarih">
+                        Ülkenin askerî tarihi ve tarihsel gelişimi burada yer alacak.
+                    </p>
+
+                </div>
+
+
+                <div class="ulke-genel-aciklama">
+
+                    <h3>Savunma Sanayii ve Teçhizat</h3>
+
+                    <p id="ulke-savunma-sanayii">
+                        Ülkenin savunma sanayii ve tarihsel üretim faaliyetleri
+                        burada yer alacak.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- TARİHSEL VERİLERİN KAYNAK PANELİ -->
+            <aside class="ulke-kaynak-karti">
+
+                <div class="ulke-kaynak-baslik">
+
+                    <span class="ulke-kaynak-simgesi">↗</span>
+
+                    <h2>Kaynaklar</h2>
+
+                </div>
+
+
+                <p class="kaynak-notu">
+                    Bu sayfada gösterilen tarihsel bilgilerin kaynakları
+                    burada listelenecektir.
+                </p>
+
+
+                <div id="ulke-kaynak" class="ulke-kaynak-alani">
+                    Henüz kaynak yüklenmedi.
+                </div>
+
+
+                <div class="kaynak-dekoru" aria-hidden="true">
+                    ✧
+                </div>
+
+
+                <p class="kaynak-sozu">
+                    "Tarih, geçmişin izlerini geleceğe taşır."
+                </p>
+
+            </aside>
+
+
         </div>
 
-        <div class="bilgi-karti">
-            <h3>Nüfus</h3>
-            <p id="ulke-nufusu">Henüz eklenmedi</p>
-        </div>
 
-        <div class="bilgi-karti">
-            <h3>Yüzölçümü</h3>
-            <p id="ulke-yuzolcumu">Henüz eklenmedi</p>
-        </div>
+        <!-- Kullanıcının ana haritaya geri dönmesini sağlıyoruz. -->
+        <a href="index.html" class="haritaya-don">
+            ← Haritaya Geri Dön
+        </a>
 
-    </div>
 
-    <div class="ulke-genel-aciklama">
-        <h3>Ülke Hakkında</h3>
-        <p id="ulke-aciklama">
-            Ülke hakkında genel bilgiler burada yer alacak.
-        </p>
-    </div>
-
-</section>
-
-<section id="siyaset" class="ulke-bolum">
-
-    <h2>Siyasi Yapı</h2>
-
-    <p class="bolum-aciklamasi">
-        Ülkenin yönetim sistemi ve siyasi organizasyonu hakkında bilgiler.
-    </p>
-
-    <div class="ulke-ozet-grid">
-
-        <div class="bilgi-karti">
-            <h3>Yönetim Biçimi</h3>
-            <p id="ulke-yonetim-bicimi">Henüz eklenmedi</p>
-        </div>
-
-        <div class="bilgi-karti">
-            <h3>Devlet Yapısı</h3>
-            <p id="ulke-devlet-yapisi">Henüz eklenmedi</p>
-        </div>
-
-        <div class="bilgi-karti">
-            <h3>Devlet Başkanı</h3>
-            <p id="ulke-devlet-baskani">Henüz eklenmedi</p>
-        </div>
-
-    </div>
-
-    <div class="ulke-genel-aciklama">
-
-        <h3>Siyasi Tarih</h3>
-
-        <p id="ulke-siyasi-tarih">
-            Ülkenin siyasi gelişimi ve tarihsel olayları burada yer alacak.
-        </p>
-
-    </div>
-
-</section>
-
-<section id="ekonomi" class="ulke-bolum">
-
-    <h2>Ekonomik Yapı</h2>
-
-    <p class="bolum-aciklamasi">
-        Ülkenin ekonomik sistemi, üretim faaliyetleri ve ticari yapısı.
-    </p>
-
-    <div class="ulke-ozet-grid">
-
-        <div class="bilgi-karti">
-            <h3>Para Birimi</h3>
-            <p id="ulke-para-birimi">Henüz eklenmedi</p>
-        </div>
-
-        <div class="bilgi-karti">
-            <h3>Ekonomik Sistem</h3>
-            <p id="ulke-ekonomik-sistem">Henüz eklenmedi</p>
-        </div>
-
-        <div class="bilgi-karti">
-            <h3>Önemli Sektörler</h3>
-            <p id="ulke-sektorler">Henüz eklenmedi</p>
-        </div>
-
-    </div>
-
-    <div class="ulke-genel-aciklama">
-
-        <h3>Ekonomik Tarih</h3>
-
-        <p id="ulke-ekonomik-tarih">
-            Ülkenin ekonomik gelişimi ve tarihsel değişimleri burada yer alacak.
-        </p>
-
-    </div>
-
-</section>
-
-<section id="askeri" class="ulke-bolum">
-
-    <h2>Askerî Yapı</h2>
-
-    <p class="bolum-aciklamasi">
-        Ülkenin askerî organizasyonu, kuvvetleri ve tarihsel gelişimi.
-    </p>
-
-    <div class="ulke-ozet-grid">
-
-        <div class="bilgi-karti">
-            <h3>Kara Kuvvetleri</h3>
-            <p id="ulke-kara-kuvvetleri">
-                Henüz bilgi eklenmedi.
-            </p>
-        </div>
-
-        <div class="bilgi-karti">
-            <h3>Deniz Kuvvetleri</h3>
-            <p id="ulke-deniz-kuvvetleri">
-                Henüz bilgi eklenmedi.
-            </p>
-        </div>
-
-        <div class="bilgi-karti">
-            <h3>Hava Kuvvetleri</h3>
-            <p id="ulke-hava-kuvvetleri">
-                Henüz bilgi eklenmedi.
-            </p>
-        </div>
-
-    </div>
-
-    <div class="ulke-genel-aciklama">
-
-        <h3>Askerî Tarih</h3>
-
-        <p id="ulke-askeri-tarih">
-            Ülkenin askerî tarihi ve tarihsel gelişimi burada yer alacak.
-        </p>
-
-    </div>
-
-    <div class="ulke-genel-aciklama">
-
-        <h3>Savunma Sanayii ve Teçhizat</h3>
-
-        <p id="ulke-savunma-sanayii">
-            Ülkenin savunma sanayii, tarihsel üretim faaliyetleri ve teçhizatları burada yer alacak.
-        </p>
-
-    </div>
-
-</section>
-
-    <a href="index.html" class="haritaya-don">Haritaya geri dön</a>
-
-</main>
     </main>
 
 </body>

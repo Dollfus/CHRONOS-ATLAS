@@ -830,9 +830,21 @@ console.log("Namespace path sayısı:", yollar.length);
             
             seciliUlkeYazisi.textContent = "Seçilen Ülke: " + ulkeadi;
             
-            ulkeSayfasi.href =
-            "ulke.html?ulke=" + bolgeID +
-            "&ad=" + encodeURIComponent(ulkeadi);
+           // Ana sayfada seçilen yıl ve dönemi alıyoruz.
+const secilenYil = Number(tarihKutusu.value);
+const secilenDonem = donemSecimi.value;
+
+// Ülke ve tarih bilgilerini URL parametrelerine dönüştürüyoruz.
+const sayfaParametreleri = new URLSearchParams({
+    ulke: bolgeID,
+    ad: ulkeadi,
+    yil: String(secilenYil),
+    donem: secilenDonem
+});
+
+// Oluşturduğumuz adresi ülke sayfasına geçiş bağlantısına veriyoruz.
+ulkeSayfasi.href =
+    "ulke.html?" + sayfaParametreleri.toString();
 
             ulkeSayfasi.hidden = false;
 
@@ -851,6 +863,11 @@ const orijinalGenislik = Number(viewBoxParcalari[2]);
 const orijinalYukseklik = Number(viewBoxParcalari[3]);
 
 let zoomSeviyesi = 1;
+// Haritanın mevcut görüntüleme konumunu başlangıç değerlerine ayarlıyoruz.
+let gorunumX = orijinalX;
+let gorunumY = orijinalY;
+let gorunumGenislik = orijinalGenislik;
+let gorunumYukseklik = orijinalYukseklik;
 /* haritayı sürükleme kısmı 1 */
 let suruklemeAktif = false;
 let suruklemeYapildi = false;

@@ -1,71 +1,233 @@
-.tarih-form {
-    background-color: #162B35;
-    border: 1px solid #365963;
-    border-radius: 15px;
-    padding: 20px;
 
-    display: flex;
-    align-items: flex-end;
-    gap: 16px;
+/* =========================================================
+   01. GENEL TASARIM VE RENK PALETİ
+   ========================================================= */
+
+/* Projenin genel renklerini tek noktadan yönetiyoruz. */
+:root {
+    --ana-arka-plan: #0D1B24;
+    --panel-renk: #162B35;
+    --kart-renk: #203944;
+    --kenarlik-renk: #365963;
+
+    --vurgu-renk: #77C7B7;
+    --vurgu-hover: #5EAA9A;
+
+    --ana-yazi: #E8F0EA;
+    --ikincil-yazi: #B8C9C7;
+
+    --golge: 0 10px 30px rgba(0, 0, 0, 0.18);
+    --kose-yuvarlakligi: 15px;
+    --gecis: 0.25s ease;
 }
 
+/* Tüm elemanlarda ölçü hesaplamasını standartlaştırıyoruz. */
+* {
+    box-sizing: border-box;
+}
+
+/* Bütün sayfaların temel görünümünü belirliyoruz. */
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background-color: var(--ana-arka-plan);
+    color: var(--ana-yazi);
+
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Form elemanlarının yazı tipini sayfayla aynı yapıyoruz. */
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* Bağlantı ve butonlara klavyeyle odaklanıldığında görünür çerçeve ekliyoruz. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--vurgu-renk);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   02. ÜST MENÜ VE NAVİGASYON
+   ========================================================= */
+
+/* Üst menünün temel yerleşimini oluşturuyoruz. */
+.ust-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 20px 30px;
+
+    background-color: var(--panel-renk);
+    border-bottom: 1px solid var(--kenarlik-renk);
+}
+
+/* Proje logosunun görünümünü düzenliyoruz. */
+.logo {
+    color: var(--vurgu-renk);
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Menü bağlantılarını yan yana yerleştiriyoruz. */
+.menu-linkleri {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Menü bağlantılarının normal görünümü. */
+.menu-linkleri a {
+    color: var(--ana-yazi);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: color var(--gecis);
+}
+
+/* Fare bağlantının üzerine geldiğinde rengini değiştiriyoruz. */
+.menu-linkleri a:hover {
+    color: var(--vurgu-renk);
+}
+
+
+/* =========================================================
+   03. ANA SAYFA VE TARİH FORMU
+   ========================================================= */
+
+/* Ana sayfadaki tarih seçim kartını düzenliyoruz. */
+.tarih-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 22px;
+
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: var(--kose-yuvarlakligi);
+    box-shadow: var(--golge);
+}
+
+/* Form elemanlarını dikey şekilde grupluyoruz. */
 .form-grup {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.tarih-form input,
-.tarih-form select {
-    padding: 10px;
-    border: 1px solid #365963;
-    border-radius: 7px;
-    background-color: #203944;
-    color: #E8F0EA;
+/* Form etiketlerini düzenliyoruz. */
+.form-grup label,
+.tarih-form label {
+    color: var(--ikincil-yazi);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.tarih-form button {
-    padding: 10px 18px;
-    background-color: #77C7B7;
-    color: #0D1B24;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
+/* Ana tarih formundaki giriş alanları. */
+.tarih-form input,
+.tarih-form select {
+    height: 50px;
+    padding: 10px 13px;
+
+    background-color: var(--kart-renk);
+    color: var(--ana-yazi);
+
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 8px;
+
+    transition: border-color var(--gecis);
 }
 
 .tarih-form input {
     width: 150px;
-    height: 50px;
-    box-sizing: border-box;
 }
 
 .tarih-form select {
     width: 200px;
-    height: 50px;
-    box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
+/* Ana tarih formunun butonu. */
+.tarih-form button {
+    min-height: 50px;
+    padding: 10px 20px;
 
-    background-color: #0D1B24;
-    color: #E8F0EA;
-    font-family: Helvetica, sans-serif;
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition:
+        background-color var(--gecis),
+        transform var(--gecis);
 }
 
-/* yeni kısım 1 harita düzenleme */
+.tarih-form button:hover {
+    background-color: var(--vurgu-hover);
+    transform: translateY(-2px);
+}
+
+/* Tarih formunun altında gösterilen sonucu düzenliyoruz. */
+#tarih-sonucu {
+    padding: 15px 20px;
+    margin: 20px 30px;
+
+    background-color: var(--panel-renk);
+    color: var(--vurgu-renk);
+
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#tarih-sonucu:empty {
+    display: none;
+}
+
+
+/* =========================================================
+   04. DÜNYA HARİTASI VE HARİTA KONTROLLERİ
+   ========================================================= */
+
+/* Haritanın bulunduğu ana kutuyu düzenliyoruz. */
 .kutu {
     width: 90%;
     max-width: 1200px;
 
     margin: 30px auto;
+    padding: 12px;
+
     overflow: hidden;
 
-        border: 1px solid #365963;
-        border-radius: 15px;
-    }
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: var(--kose-yuvarlakligi);
 
+    box-shadow: var(--golge);
+}
+
+/* Harita SVG dosyasının görüntülenme alanını ayarlıyoruz. */
 .kutu object {
     display: block;
     width: 100%;
@@ -73,311 +235,143 @@ body {
     border: none;
 }
 
-.ust-menu {
-    display: flex;
-
-    background-color: #162B35;
-    border-bottom: 1px solid #365963;
-
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 20px 30px;
-
-    border-bottom: 1px solid #365963;
-}
-
-.logo {
-    color: #77C7B7;
-    font-size: 26px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.menu-linkleri {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.menu-linkleri a {
-    color: #E8F0EA;
-    text-decoration: none;
-    font-size: 15px;
-
-    transition: 0.3s;
-}
-
-.menu-linkleri a:hover {
-    color: #77C7B7;
-}
-
-#tarih-sonucu {
-    background-color: #162B35;
-    color: #77C7B7;
-
-    border: 1px solid #365963;
-    border-radius: 10px;
-
-    padding: 15px 20px;
-    margin: 20px 30px;
-
-    font-size: 16px;
-    font-weight: bold;
-}
-
-#tarih-sonucu:empty {
-    display: none;
-}
-
-/* Yeni kısım 2  harita altında ki küçük bildirim bölmesi */
-#ulke-bilgisi {
-    width: 90%;
-    max-width: 1200px;
-    box-sizing: border-box;
-
-    margin: 20px auto;
-    padding: 16px 20px;
-
-    background-color: #162B35;
-    color: #77C7B7;
-
-    border: 1px solid #365963;
-    border-radius: 10px;
-
-    font-size: 16px;
-    font-weight: bold;
-    min-height: 55px;
-}
-
-/* Harita kontrol yakınlaştırma vs.*/
+/* Harita kontrollerini aynı hizada topluyoruz. */
 .harita-kontrolleri {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 12px;
 
     width: 90%;
     max-width: 1200px;
+
     margin: 20px auto 10px;
 }
 
+/* Harita kontrol etiketleri. */
+.harita-kontrolleri label {
+    color: var(--ikincil-yazi);
+    font-size: 14px;
+    font-weight: 600;
+}
 
+/* Yakınlaştırma, uzaklaştırma ve sıfırlama butonları. */
 .harita-kontrolleri button {
     min-width: 44px;
-    height: 42px;
+    height: 44px;
     padding: 0 15px;
 
-    background-color: #162B35;
-    color: #77C7B7;
+    background-color: var(--panel-renk);
+    color: var(--vurgu-renk);
 
-    border: 1px solid #365963;
+    border: 1px solid var(--kenarlik-renk);
     border-radius: 8px;
 
     font-size: 18px;
     font-weight: bold;
 
     cursor: pointer;
-    transition: 0.3s;
+
+    transition:
+        background-color var(--gecis),
+        color var(--gecis),
+        transform var(--gecis);
 }
 
 .harita-kontrolleri button:hover {
-    background-color: #77C7B7;
-    color: #0D1B24;
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+    transform: translateY(-2px);
 }
 
-
+/* Haritayı sıfırlama butonunun yazı boyutu. */
 #harita-sifirla {
     font-size: 14px;
 }
 
-/*Kıta seçme ekranı*/
-.harita-kontrolleri label {
-    color: #E8F0EA;
-    font-size: 14px;
-    font-weight: bold;
-}
-.harita-kontrolleri label {
-    color: #E8F0EA;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-
+/* Kıta seçme listesini düzenliyoruz. */
 .harita-kontrolleri select {
     width: 230px;
-    height: 50px;
-    padding: 10px 16px;
+    height: 48px;
+    padding: 10px 14px;
 
-    background-color: #203944;
-    color: #E8F0EA;
+    background-color: var(--kart-renk);
+    color: var(--ana-yazi);
 
-    border: 1px solid #365963;
+    border: 1px solid var(--kenarlik-renk);
     border-radius: 9px;
 
-    font-size: 16px;
+    font-size: 14px;
     cursor: pointer;
 }
 
+/* Harita altındaki ülke bilgi alanı. */
+#ulke-bilgisi {
+    width: 90%;
+    max-width: 1200px;
 
-.harita-kontrolleri select:focus {
-    outline: none;
-    border-color: #77C7B7;
+    margin: 20px auto;
+    padding: 17px 20px;
+
+    background-color: var(--panel-renk);
+    color: var(--vurgu-renk);
+
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    min-height: 55px;
 }
 
-/* ulke sayfası kısımları */
+
+/* =========================================================
+   05. ÜLKE DETAY SAYFASININ GENEL DÜZENİ
+   ========================================================= */
+
+/* Ülke sayfasının genişliğini ve ana boşluklarını belirliyoruz. */
 .ulke-sayfasi {
+    width: 90%;
     max-width: 1100px;
+
     margin: 40px auto;
     padding: 25px;
-    color: #E8F0EA;
+
+    color: var(--ana-yazi);
 }
 
+/* Ülke başlık kartını düzenliyoruz. */
 .ulke-baslik {
-    background-color: #162B35;
-    border: 1px solid #365963;
-    border-radius: 15px;
     padding: 30px;
     margin-bottom: 25px;
+
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: var(--kose-yuvarlakligi);
+
+    box-shadow: var(--golge);
 }
 
 .ulke-baslik h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
+    font-size: 34px;
+    line-height: 1.2;
 }
 
 .ulke-baslik p {
-    color: #B8C9C7;
+    color: var(--ikincil-yazi);
 }
 
-.ulke-menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    background-color: #162B35;
-    border: 1px solid #365963;
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 25px;
-}
-
-.ulke-menu a {
-    color: #E8F0EA;
-    text-decoration: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    transition: 0.2s;
-}
-
-.ulke-menu a:hover {
-    background-color: #77C7B7;
-    color: #0D1B24;
-}
-
-/* burası ulke html için */
-.ulke-bolum {
-    background-color: #162B35;
-    border: 1px solid #365963;
-    border-radius: 15px;
-    padding: 25px;
-    margin-bottom: 20px;
-    min-height: 150px;
-}
-
-.ulke-bolum h2 {
-    color: #77C7B7;
-    margin-bottom: 15px;
-}
-
-.ulke-bolum p {
-    line-height: 1.7;
-}
-
-.haritaya-don {
-    display: inline-block;
-    background-color: #77C7B7;
-    color: #0D1B24;
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    margin-top: 10px;
-    transition: 0.2s;
-}
-
-.haritaya-don:hover {
-    background-color: #5EAA9A;
-}
-
-@media (max-width: 600px) {
-
-    .ulke-sayfasi {
-        margin: 15px auto;
-        padding: 12px;
-    }
-
-    .ulke-baslik h1 {
-        font-size: 25px;
-    }
-
-    .ulke-menu {
-        gap: 5px;
-    }
-
-    .ulke-menu a {
-        padding: 9px 11px;
-    }
-
-}
-/*  genel kısmı için */
-.ulke-ozet-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.bilgi-karti {
-    background-color: #203944;
-    border: 1px solid #365963;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.bilgi-karti h3 {
-    color: #77C7B7;
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.bilgi-karti p {
-    color: #E8F0EA;
-    font-size: 18px;
-}
-
-.ulke-genel-aciklama {
-    margin-top: 25px;
-    line-height: 1.7;
-}
-
-.ulke-genel-aciklama h3 {
-    color: #77C7B7;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 650px) {
-
-    .ulke-ozet-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
-/* Bayraklar ile ilgili kısım */
+/* Ülke başlığı içerisindeki bayrak ve metin düzeni. */
 .ulke-baslik-icerik {
     display: flex;
     align-items: center;
     gap: 25px;
 }
 
+/* Bayrağın veya bayrak alanının görünümü. */
 .ulke-bayrak-alani {
     width: 130px;
     aspect-ratio: 3 / 2;
@@ -387,212 +381,566 @@ body {
     align-items: center;
     justify-content: center;
 
-    background-color: #203944;
-    border: 1px solid #365963;
+    background-color: var(--kart-renk);
+    border: 1px solid var(--kenarlik-renk);
     border-radius: 10px;
 
-    color: #77C7B7;
+    color: var(--vurgu-renk);
     font-size: 16px;
 }
 
+/* Ülke başlığındaki metinleri gruplayan alan. */
 .ulke-baslik-metin {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-@media (max-width: 600px) {
+/* Ülke sayfasının bölüm menüsü. */
+.ulke-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 
-    .ulke-baslik-icerik {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+    padding: 15px;
+    margin-bottom: 25px;
 
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 12px;
 }
 
-.bolum-aciklamasi {
-    color: #B8C9C7;
-    line-height: 1.7;
+/* Bölüm menüsündeki bağlantılar. */
+.ulke-menu a {
+    padding: 10px 16px;
+
+    color: var(--ana-yazi);
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    transition:
+        background-color var(--gecis),
+        color var(--gecis);
+}
+
+.ulke-menu a:hover {
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+}
+
+/* Ülke sayfasındaki genel bölüm kartları. */
+.ulke-bolum {
+    padding: 28px;
+    margin-bottom: 22px;
+
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: var(--kose-yuvarlakligi);
+
+    min-height: 150px;
+
+    box-shadow: var(--golge);
+}
+
+.ulke-bolum h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+
+    color: var(--vurgu-renk);
+    font-size: 22px;
+}
+
+.ulke-bolum h3 {
+    color: var(--vurgu-renk);
+}
+
+.ulke-bolum p {
+    color: var(--ikincil-yazi);
+    line-height: 1.8;
+}
+
+/* Ülke bölümlerindeki bağlantıların görünümü. */
+.ulke-bolum a {
+    color: var(--vurgu-renk);
+    text-decoration: none;
+}
+
+.ulke-bolum a:hover {
+    color: var(--vurgu-hover);
+    text-decoration: underline;
+}
+
+/* Haritaya dönme bağlantısını buton görünümüne getiriyoruz. */
+.haritaya-don {
+    display: inline-block;
+
+    padding: 12px 20px;
+    margin-top: 10px;
+
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    transition:
+        background-color var(--gecis),
+        transform var(--gecis);
+}
+
+.haritaya-don:hover {
+    background-color: var(--vurgu-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   06. ÜLKE GENEL BİLGİ KARTLARI
+   ========================================================= */
+
+/* Başkent, nüfus ve yüzölçümü gibi bilgileri 3 sütunda gösteriyoruz. */
+.ulke-ozet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-top: 22px;
+}
+
+/* Her bilgi kartının görünümünü düzenliyoruz. */
+.bilgi-karti {
+    padding: 22px;
+
+    background-color: var(--kart-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 12px;
+
+    transition:
+        border-color var(--gecis),
+        transform var(--gecis);
+}
+
+.bilgi-karti:hover {
+    border-color: var(--vurgu-renk);
+    transform: translateY(-3px);
+}
+
+.bilgi-karti h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+
+    color: var(--vurgu-renk);
+    font-size: 15px;
+}
+
+.bilgi-karti p {
+    margin-bottom: 0;
+
+    color: var(--ana-yazi);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Ülkenin genel açıklama bölümünü düzenliyoruz. */
+.ulke-genel-aciklama {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.ulke-genel-aciklama h3 {
     margin-bottom: 10px;
+    color: var(--vurgu-renk);
 }
 
-/*Tarihsel donem kısmı*/
+/* Bölümlerin altında yer alan açıklama metinleri. */
+.bolum-aciklamasi {
+    margin-bottom: 12px;
+
+    color: var(--ikincil-yazi);
+    line-height: 1.8;
+}
 
 
+/* =========================================================
+   07. TARİHSEL DÖNEM SEÇİMİ
+   ========================================================= */
+
+/* Tarih kontrol alanının ana kartı. */
 .ulke-tarih-kontrolu {
-    background-color: #162B35;
-    border: 1px solid #365963;
-    border-radius: 15px;
     padding: 25px;
     margin-bottom: 25px;
-    color: #E8F0EA;
+
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: var(--kose-yuvarlakligi);
+
+    color: var(--ana-yazi);
+    box-shadow: var(--golge);
 }
 
 .ulke-tarih-kontrolu h2 {
-    color: #77C7B7;
+    margin-top: 0;
     margin-bottom: 12px;
+    color: var(--vurgu-renk);
 }
 
-
+/* Yıl ve dönem giriş alanlarını yan yana yerleştiriyoruz. */
 .tarih-secim-alani {
     display: flex;
     align-items: flex-end;
-    gap: 15px;
-    margin-top: 20px;
     flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 20px;
 }
 
-
+/* Her tarih girişinin etiket ve kutu düzeni. */
 .tarih-form-grup {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+.tarih-form-grup label {
+    color: var(--ikincil-yazi);
+    font-size: 14px;
+    font-weight: 600;
+}
 
+/* Tarih giriş kutuları. */
 .tarih-form-grup input,
 .tarih-form-grup select {
     width: 190px;
     height: 48px;
-    box-sizing: border-box;
-    padding: 10px;
-    background-color: #203944;
-    color: #E8F0EA;
-    border: 1px solid #365963;
+    padding: 10px 13px;
+
+    background-color: var(--kart-renk);
+    color: var(--ana-yazi);
+
+    border: 1px solid var(--kenarlik-renk);
     border-radius: 8px;
+
     font-size: 15px;
+
+    transition: border-color var(--gecis);
 }
 
-
+/* Tarihi uygulama butonu. */
 #ulke-tarih-uygula {
     height: 48px;
-    padding: 0 20px;
-    background-color: #77C7B7;
-    color: #0D1B24;
+    padding: 0 22px;
+
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+
     border: none;
     border-radius: 8px;
-    cursor: pointer;
+
     font-size: 15px;
-    transition: 0.2s;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--gecis),
+        transform var(--gecis);
 }
 
 #ulke-tarih-uygula:hover {
-    background-color: #5EAA9A;
+    background-color: var(--vurgu-hover);
+    transform: translateY(-2px);
 }
 
 
+/* =========================================================
+   08. ZAMAN ÇİZELGESİ VE TARİH KAYDIRICISI
+   ========================================================= */
+
+/* Zaman çizelgesinin ana kutusu. */
 .zaman-cizelgesi {
-    background-color: #203944;
-    border: 1px solid #365963;
-    border-radius: 12px;
-    padding: 20px;
+    padding: 22px;
     margin-top: 25px;
+
+    background-color: var(--kart-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 12px;
 }
 
-
+/* Zaman çizelgesinin başlık alanı. */
 .zaman-cizelgesi-baslik {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
     flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 20px;
 }
 
 .zaman-cizelgesi-baslik h3 {
-    color: #77C7B7;
     margin: 0;
+    color: var(--vurgu-renk);
 }
 
-
-#ulke-secili-tarih {
-    color: #77C7B7;
-    font-size: 18px;
+/* Seçili tarihi daha görünür yapıyoruz. */
+#ulke-secili-tarih,
+#ana-secili-tarih {
+    color: var(--vurgu-renk);
+    font-size: 19px;
     font-weight: bold;
 }
 
-
+/* Ülke sayfasındaki zaman kaydırıcısı. */
 #ulke-zaman-kaydirici {
     display: block;
     width: 100%;
-    margin: 18px 0;
+
+    margin: 22px 0;
+
     cursor: pointer;
-    accent-color: #77C7B7;
+    accent-color: var(--vurgu-renk);
 }
 
+/* Ana sayfadaki zaman kaydırıcısı. */
+#ana-zaman-kaydirici {
+    display: block;
+    width: 100%;
 
+    margin: 18px 0;
+
+    cursor: pointer;
+    accent-color: var(--vurgu-renk);
+}
+
+/* Kaydırıcının başlangıç ve bitiş tarihleri. */
 .zaman-cizelgesi-aralik {
     display: flex;
     justify-content: space-between;
-    color: #B8C9C7;
+    gap: 10px;
+
+    color: var(--ikincil-yazi);
     font-size: 13px;
 }
 
+/* Hızlı tarih seçimlerinin açıklaması. */
 .zaman-kisayol-aciklamasi {
-    color: #B8C9C7;
-    font-size: 13px;
-    line-height: 1.6;
     margin: 20px 0 12px;
+
+    color: var(--ikincil-yazi);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-
+/* Hızlı tarih butonlarını grupluyoruz. */
 .zaman-cizelgesi-yillar {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-
+/* Hızlı tarih butonlarının normal görünümü. */
 .zaman-cizelgesi-yillar button {
-    background-color: #162B35;
-    border: 1px solid #365963;
-    border-radius: 7px;
-    padding: 9px 12px;
-    color: #E8F0EA;
+    padding: 10px 14px;
+
+    background-color: var(--panel-renk);
+    color: var(--ana-yazi);
+
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 8px;
+
     font-size: 13px;
     cursor: pointer;
-    transition: 0.2s;
+
+    transition:
+        background-color var(--gecis),
+        color var(--gecis),
+        border-color var(--gecis);
 }
 
-
+/* Fare üzerine geldiğinde butonun rengini değiştiriyoruz. */
 .zaman-cizelgesi-yillar button:hover {
-    background-color: #77C7B7;
-    color: #0D1B24;
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
 }
 
-
+/* Seçilmiş hızlı tarih butonunu vurguluyoruz. */
 .zaman-cizelgesi-yillar button.aktif {
-    background-color: #77C7B7;
-    color: #0D1B24;
-    border-color: #77C7B7;
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+    border-color: var(--vurgu-renk);
+    font-weight: bold;
 }
 
-
-.ulke-tarih-sonucu {
-    background-color: #162B35;
-    border-left: 4px solid #77C7B7;
-    border-radius: 5px;
-    padding: 13px;
+/* Tarih sorgusunun sonucunu gösteren bildirim kartı. */
+.ulke-tarih-sonucu,
+#ulke-tarih-sonucu {
+    padding: 15px;
     margin-top: 20px;
-    color: #E8F0EA;
-    line-height: 1.6;
+
+    background-color: var(--panel-renk);
+    color: var(--ana-yazi);
+
+    border-left: 4px solid var(--vurgu-renk);
+    border-radius: 6px;
+
+    line-height: 1.7;
 }
 
 
-@media (max-width: 650px) {
+/* =========================================================
+   09. ORTAK FORM VE KART ETKİLEŞİMLERİ
+   ========================================================= */
 
+/* Form alanları odaklandığında kenarlık rengini değiştiriyoruz. */
+.tarih-form input:focus,
+.tarih-form select:focus,
+.tarih-form-grup input:focus,
+.tarih-form-grup select:focus,
+.harita-kontrolleri select:focus {
+    outline: none;
+    border-color: var(--vurgu-renk);
+}
+
+/* Seçili metnin rengini proje temasına uyduruyoruz. */
+::selection {
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+}
+
+
+/* =========================================================
+   10. RESPONSIVE TASARIM
+   ========================================================= */
+
+/* Orta boy ekranlarda kartları iki sütuna düşürüyoruz. */
+@media (max-width: 850px) {
+
+    .ulke-ozet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ulke-sayfasi {
+        width: 94%;
+    }
+
+    .harita-kontrolleri {
+        justify-content: center;
+    }
+
+}
+
+/* Telefon ekranları için düzenlemeler. */
+@media (max-width: 600px) {
+
+    /* Üst menüyü dikey yerleştiriyoruz. */
+    .ust-menu {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 18px 20px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-linkleri {
+        gap: 16px;
+    }
+
+    /* Ana tarih formunu dikey hâle getiriyoruz. */
+    .tarih-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .tarih-form input,
+    .tarih-form select,
+    .tarih-form button {
+        width: 100%;
+    }
+
+    /* Harita kontrol alanlarını ekrana sığdırıyoruz. */
+    .harita-kontrolleri {
+        justify-content: flex-start;
+    }
+
+    .harita-kontrolleri select {
+        width: 100%;
+    }
+
+    .kutu,
+    #ulke-bilgisi,
+    .harita-kontrolleri {
+        width: 94%;
+    }
+
+    /* Ülke sayfasının dış boşluklarını azaltıyoruz. */
+    .ulke-sayfasi {
+        width: 100%;
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .ulke-baslik {
+        padding: 22px;
+    }
+
+    .ulke-baslik h1 {
+        font-size: 27px;
+    }
+
+    /* Bayrak ve başlık metinlerini alt alta getiriyoruz. */
+    .ulke-baslik-icerik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Ülke menüsündeki boşlukları azaltıyoruz. */
+    .ulke-menu {
+        gap: 6px;
+    }
+
+    .ulke-menu a {
+        padding: 9px 11px;
+    }
+
+    /* Ülke bölümlerinin iç boşluklarını azaltıyoruz. */
+    .ulke-bolum {
+        padding: 20px;
+    }
+
+    /* Bilgi kartlarını tek sütuna geçiriyoruz. */
+    .ulke-ozet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tarih seçim alanlarını dikey yerleştiriyoruz. */
     .tarih-secim-alani {
         flex-direction: column;
         align-items: stretch;
     }
 
     .tarih-form-grup input,
-    .tarih-form-grup select {
+    .tarih-form-grup select,
+    #ulke-tarih-uygula {
         width: 100%;
     }
 
-    #ulke-tarih-uygula {
-        width: 100%;
+    .ulke-tarih-kontrolu {
+        padding: 18px;
+    }
+
+    .zaman-cizelgesi {
+        padding: 16px;
+    }
+
+    .zaman-cizelgesi-baslik {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .zaman-cizelgesi-yillar {
@@ -601,17 +949,969 @@ body {
 
 }
 
-#ana-secili-tarih {
+/* Kullanıcının hareket azaltma tercihini dikkate alıyoruz. */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================================
+   11. ÜLKE DETAY SAYFASI - YENİ TASARIM
+   ========================================================= */
+
+/* Ülke sayfasının genişliğini artırıyoruz. */
+.ulke-sayfasi {
+    width: 94%;
+    max-width: 1450px;
+    margin: 35px auto 60px;
+}
+
+/* Üst menüyü ülke sayfasına uyarlıyoruz. */
+.ulke-ust-menu {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ülke başlığını geniş ve dikkat çekici bir hero alanına dönüştürüyoruz. */
+.ulke-sayfasi .ulke-baslik {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 190px;
+    padding: 35px;
+
+    background:
+        radial-gradient(
+            circle at 85% 45%,
+            rgba(119, 199, 183, 0.16),
+            transparent 35%
+        ),
+        linear-gradient(
+            110deg,
+            #162B35 0%,
+            #12313A 65%,
+            #203D42 100%
+        );
+
+    border-color: #426A70;
+}
+
+/* Başlık alanının dekoratif atmosferini oluşturuyoruz. */
+.ulke-sayfasi .ulke-baslik::after {
+    content: "";
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: 25px;
+    top: -100px;
+
+    border: 1px solid rgba(119, 199, 183, 0.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(119, 199, 183, 0.025),
+        0 0 0 50px rgba(119, 199, 183, 0.025);
+
+    pointer-events: none;
+}
+
+/* Bayrak ve başlık metinlerini üst katmanda tutuyoruz. */
+.ulke-baslik-icerik {
+    position: relative;
+    z-index: 1;
+    gap: 30px;
+}
+
+/* Bayrak alanının boyutunu ve görünümünü geliştiriyoruz. */
+.ulke-sayfasi .ulke-bayrak-alani {
+    width: 155px;
+    min-height: 100px;
+
+    background-color: #203944;
+    border-color: #77C7B7;
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+/* Ülke profilinin küçük üst etiketini düzenliyoruz. */
+.ulke-hero-etiket {
+    margin: 0;
+
     color: #77C7B7;
-    font-size: 18px;
+    font-size: 11px;
     font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+/* Ülke adını daha belirgin gösteriyoruz. */
+.ulke-baslik-metin h1 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: -1px;
+}
+
+/* Başlık altındaki açıklama metni. */
+.ulke-baslik-metin > p:last-child {
+    margin: 0;
+    color: #C0D0CC;
+    font-size: 15px;
+}
+
+/* Dekoratif başlık yazısı. */
+.ulke-hero-dekoru {
+    position: absolute;
+    right: 35px;
+    bottom: 12px;
+
+    color: rgba(232, 240, 234, 0.035);
+    font-size: clamp(35px, 6vw, 85px);
+    font-weight: bold;
+    letter-spacing: 8px;
+
+    pointer-events: none;
+    user-select: none;
 }
 
 
-#ana-zaman-kaydirici {
-    display: block;
+/* Tarih seçimi kartının görünümünü geliştiriyoruz. */
+.ulke-sayfasi .ulke-tarih-kontrolu {
+    padding: 25px;
+    margin-top: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #162B35,
+            #102730
+        );
+
+    box-shadow: var(--golge);
+}
+
+/* Tarih başlığının boşluklarını düzenliyoruz. */
+.tarih-kontrol-baslik h2 {
+    margin: 5px 0 8px;
+    font-size: 23px;
+}
+
+.tarih-kontrol-baslik .bolum-aciklamasi {
+    margin-bottom: 0;
+}
+
+/* Tarih seçme alanlarını daha tutarlı gösteriyoruz. */
+.ulke-sayfasi .tarih-secim-alani {
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.ulke-sayfasi .tarih-form-grup input,
+.ulke-sayfasi .tarih-form-grup select {
+    min-width: 175px;
+    background-color: #203944;
+}
+
+.ulke-sayfasi .zaman-cizelgesi {
+    padding: 22px;
+    background-color: #102A33;
+}
+
+/* Tarih seçme butonunu belirginleştiriyoruz. */
+.ulke-sayfasi #ulke-tarih-uygula {
+    min-width: 145px;
+    font-weight: bold;
+}
+
+/* Menü bağlantılarını sekme görünümüne yaklaştırıyoruz. */
+.ulke-sayfasi .ulke-menu {
+    gap: 8px;
+    padding: 10px;
+    margin: 22px 0;
+
+    background-color: #162B35;
+    box-shadow: var(--golge);
+}
+
+/* Ana bölümlerin üç sütunlu yerleşimini oluşturuyoruz. */
+.ulke-icerik-duzeni {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.2fr)
+        minmax(215px, 0.65fr);
+
+    gap: 17px;
+    align-items: start;
+}
+
+/* Bilgi panellerinin taşmasını önlüyoruz. */
+.ulke-icerik-duzeni > * {
+    min-width: 0;
+}
+
+/* Genel bilgiler sol üstte yer alıyor. */
+.bolum-genel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Siyasi yapı orta üstte yer alıyor. */
+.bolum-siyaset {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* Ekonomik yapı sol altta yer alıyor. */
+.bolum-ekonomi {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* Askerî yapı orta altta yer alıyor. */
+.bolum-askeri {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* Kaynak kartı sağ tarafta iki satır boyunca yer alıyor. */
+.ulke-kaynak-karti {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+
+    position: sticky;
+    top: 20px;
+
+    padding: 23px;
+
+    background:
+        linear-gradient(
+            160deg,
+            #162B35,
+            #10262F
+        );
+
+    border: 1px solid #426A70;
+    border-radius: 15px;
+
+    box-shadow: var(--golge);
+}
+
+/* Bilgi panellerinin ortak görünümünü geliştiriyoruz. */
+.ulke-icerik-duzeni .ulke-bolum {
+    padding: 22px;
+    margin: 0;
+
+    background-color: #162B35;
+    border-color: #365963;
+    border-radius: 14px;
+
+    box-shadow: var(--golge);
+}
+
+/* Bölüm başlıklarını düzenliyoruz. */
+.ulke-icerik-duzeni .ulke-bolum > h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+
+    font-size: 21px;
+}
+
+/* Dar panellerde bilgi kartlarını dikey sıralıyoruz. */
+.ulke-icerik-duzeni .ulke-ozet-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+
+    margin-top: 17px;
+}
+
+/* Bilgi kartlarını daha kompakt hâle getiriyoruz. */
+.ulke-icerik-duzeni .bilgi-karti {
+    padding: 14px 16px;
+
+    background-color: #203944;
+    border-radius: 10px;
+}
+
+/* Bilgi kartlarının başlıklarını düzenliyoruz. */
+.ulke-icerik-duzeni .bilgi-karti h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+
+    font-size: 13px;
+}
+
+/* Bilgi kartlarının metinlerini düzenliyoruz. */
+.ulke-icerik-duzeni .bilgi-karti p {
+    margin: 0;
+
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Açıklama alanlarını kartlardan ayırıyoruz. */
+.ulke-icerik-duzeni .ulke-genel-aciklama {
+    margin-top: 20px;
+    padding-top: 16px;
+
+    border-top: 1px solid #365963;
+}
+
+.ulke-icerik-duzeni .ulke-genel-aciklama h3 {
+    margin-top: 0;
+    font-size: 15px;
+}
+
+.ulke-icerik-duzeni .ulke-genel-aciklama p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Kaynak panelinin başlık alanı. */
+.ulke-kaynak-baslik {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 15px;
+    border-bottom: 1px solid #365963;
+}
+
+.ulke-kaynak-baslik h2 {
+    margin: 0;
+    color: #77C7B7;
+    font-size: 19px;
+}
+
+/* Kaynak panelindeki simge alanı. */
+.ulke-kaynak-simgesi {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #203944;
+    color: #77C7B7;
+
+    border-radius: 9px;
+    font-size: 20px;
+}
+
+/* Kaynak hakkındaki açıklama. */
+.kaynak-notu {
+    color: #B8C9C7;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* JavaScript tarafından doldurulacak kaynak bağlantısı alanı. */
+.ulke-kaynak-alani {
+    padding: 13px;
+
+    background-color: #203944;
+    border: 1px solid #365963;
+    border-radius: 9px;
+
+    color: #E8F0EA;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Kaynak bağlantısının görünümü. */
+.ulke-kaynak-alani a {
+    color: #77C7B7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.ulke-kaynak-alani a:hover {
+    color: #5EAA9A;
+    text-decoration: underline;
+}
+
+/* Dekoratif kaynak simgesi. */
+.kaynak-dekoru {
+    margin: 30px 0;
+
+    color: rgba(119, 199, 183, 0.4);
+    font-size: 70px;
+    text-align: center;
+}
+
+/* Kaynak panelinin altındaki kısa metin. */
+.kaynak-sozu {
+    padding-top: 15px;
+
+    color: #B8C9C7;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+
+    border-top: 1px solid #365963;
+}
+
+
+/* Haritaya dönüş bağlantısını düzenliyoruz. */
+.ulke-sayfasi .haritaya-don {
+    margin-top: 25px;
+}
+
+
+/* Tablet ekranlarında iki sütunlu düzene geçiyoruz. */
+@media (max-width: 1050px) {
+
+    .ulke-icerik-duzeni {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .bolum-genel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .bolum-siyaset {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .bolum-ekonomi {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .bolum-askeri {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .ulke-kaynak-karti {
+        position: static;
+
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+}
+
+
+/* Telefon ekranlarında bütün panelleri tek sütuna alıyoruz. */
+@media (max-width: 680px) {
+
+    .ulke-sayfasi {
+        width: 94%;
+        padding: 0;
+        margin: 20px auto 40px;
+    }
+
+    .ulke-sayfasi .ulke-baslik {
+        padding: 22px;
+    }
+
+    .ulke-baslik-icerik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ulke-sayfasi .ulke-bayrak-alani {
+        width: 115px;
+        min-height: 76px;
+    }
+
+    .ulke-hero-dekoru {
+        right: 10px;
+        font-size: 30px;
+    }
+
+    .ulke-icerik-duzeni {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bolum-genel,
+    .bolum-siyaset,
+    .bolum-ekonomi,
+    .bolum-askeri,
+    .ulke-kaynak-karti {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .ulke-sayfasi .ulke-menu {
+        gap: 5px;
+    }
+
+    .ulke-sayfasi .ulke-menu a {
+        flex: 1 1 calc(50% - 5px);
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .ulke-sayfasi .ulke-tarih-kontrolu {
+        padding: 17px;
+    }
+
+    .ulke-icerik-duzeni .ulke-bolum {
+        padding: 18px;
+    }
+
+    .ulke-kaynak-karti {
+        position: static;
+    }
+
+}
+
+
+/* =========================================================
+   12. ANA SAYFA - YENİ TASARIM
+   ========================================================= */
+
+/* Ana sayfanın genel genişliğini belirliyoruz. */
+.ana-sayfa {
+    width: 94%;
+    max-width: 1450px;
+
+    margin: 35px auto 60px;
+}
+
+/* Ana karşılama alanını oluşturuyoruz. */
+.ana-hero {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 225px;
+    padding: 42px 38px;
+    margin-bottom: 25px;
+
+    background:
+        radial-gradient(
+            circle at 85% 35%,
+            rgba(119, 199, 183, 0.17),
+            transparent 32%
+        ),
+        linear-gradient(
+            115deg,
+            #162B35 0%,
+            #12313A 65%,
+            #203D42 100%
+        );
+
+    border: 1px solid #426A70;
+    border-radius: 17px;
+
+    box-shadow: var(--golge);
+}
+
+/* Karşılama alanına dekoratif dairesel detay ekliyoruz. */
+.ana-hero::after {
+    content: "";
+
+    position: absolute;
+    width: 270px;
+    height: 270px;
+
+    right: 45px;
+    top: -105px;
+
+    border: 1px solid rgba(119, 199, 183, 0.13);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(119, 199, 183, 0.025),
+        0 0 0 55px rgba(119, 199, 183, 0.025);
+
+    pointer-events: none;
+}
+
+/* Karşılama yazılarını ön plana çıkarıyoruz. */
+.ana-hero-icerik {
+    position: relative;
+    z-index: 1;
+
+    max-width: 690px;
+}
+
+/* Bölüm etiketlerini ortak biçimde kullanıyoruz. */
+.ana-hero-etiket {
+    margin: 0 0 9px;
+
+    color: var(--vurgu-renk);
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Ana başlığı büyütüp belirginleştiriyoruz. */
+.ana-hero .sayfa-baslik {
+    margin: 0 0 14px;
+
+    color: var(--ana-yazi);
+
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+/* Başlık altındaki açıklama metnini düzenliyoruz. */
+.ana-hero-aciklama {
+    max-width: 600px;
+
+    margin: 0;
+
+    color: var(--ikincil-yazi);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* İncelenen tarih aralığını küçük bir etiket olarak gösteriyoruz. */
+.ana-hero-aralik {
+    display: inline-block;
+
+    margin-top: 22px;
+    padding: 8px 13px;
+
+    background-color: rgba(119, 199, 183, 0.1);
+    color: var(--vurgu-renk);
+
+    border: 1px solid rgba(119, 199, 183, 0.3);
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* Ana sayfadaki bölüm başlıklarını düzenliyoruz. */
+.ana-bolum-baslik {
+    margin-bottom: 17px;
+}
+
+.ana-bolum-baslik h2 {
+    margin: 0 0 7px;
+
+    color: var(--ana-yazi);
+    font-size: 25px;
+}
+
+.ana-bolum-baslik > p:last-child {
+    margin: 0;
+
+    color: var(--ikincil-yazi);
+    font-size: 14px;
+}
+
+
+/* Tarih seçme bölümünün ana kartı. */
+.ana-tarih-bolumu {
+    margin-bottom: 25px;
+    padding: 24px;
+
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: var(--kose-yuvarlakligi);
+
+    box-shadow: var(--golge);
+}
+
+/* Formu başlık bölümünden ayırıyoruz. */
+.ana-tarih-bolumu .tarih-form {
+    margin: 20px 0 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Tarih sonucunun ana bölümdeki dış boşluklarını düzenliyoruz. */
+.ana-tarih-bolumu #tarih-sonucu {
+    margin: 15px 0 0;
+}
+
+
+/* Ana zaman çizelgesinin görünümü. */
+.ana-zaman-bolumu {
+    margin: 25px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #162B35,
+            #102A33
+        );
+
+    box-shadow: var(--golge);
+}
+
+.ana-zaman-bolumu .zaman-cizelgesi-baslik {
+    margin-bottom: 23px;
+}
+
+.ana-zaman-bolumu .zaman-cizelgesi-baslik h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.ana-zaman-bolumu #ana-zaman-kaydirici {
+    margin: 24px 0;
+    height: 8px;
+}
+
+.ana-zaman-bolumu .zaman-cizelgesi-yillar {
+    gap: 9px;
+}
+
+
+/* Dünya haritası bölümünün genel yerleşimi. */
+.ana-harita-bolumu {
+    margin-top: 42px;
+}
+
+/* Harita kontrol alanını ana içerikle hizalıyoruz. */
+.ana-harita-bolumu .harita-kontrolleri {
     width: 100%;
-    margin: 18px 0;
-    cursor: pointer;
-    accent-color: #77C7B7;
-}   
+    max-width: none;
+
+    margin: 20px 0 13px;
+}
+
+/* Haritanın etrafında bütünlüklü bir panel oluşturuyoruz. */
+.ana-harita-bolumu .kutu {
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 15px;
+
+    background-color: #162B35;
+    border: 1px solid #365963;
+    border-radius: 15px;
+
+    box-shadow: var(--golge);
+}
+
+/* Harita alanındaki SVG görüntüsünü ortalıyoruz. */
+.ana-harita-bolumu .kutu object {
+    margin: 0 auto;
+}
+
+/* Ülke seçim panelini haritaya bağlı bir bilgi kartı hâline getiriyoruz. */
+.ana-harita-bolumu #ulke-bilgisi {
+    width: 100%;
+    max-width: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 15px 0 0;
+    padding: 18px 21px;
+
+    background-color: var(--panel-renk);
+    border: 1px solid var(--kenarlik-renk);
+    border-left: 4px solid var(--vurgu-renk);
+    border-radius: 10px;
+}
+
+/* Seçilen ülkenin metnini düzenliyoruz. */
+.ana-harita-bolumu #secili-ulke {
+    margin: 0;
+    color: var(--ana-yazi);
+    line-height: 1.6;
+}
+
+/* Ülke detay sayfasına geçiş bağlantısı. */
+.ana-harita-bolumu #ulke-sayfasi:not([hidden]) {
+    display: inline-block;
+
+    padding: 9px 14px;
+
+    background-color: var(--vurgu-renk);
+    color: var(--ana-arka-plan);
+
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+
+    transition:
+        background-color var(--gecis),
+        transform var(--gecis);
+}
+
+.ana-harita-bolumu #ulke-sayfasi:not([hidden]):hover {
+    background-color: var(--vurgu-hover);
+    transform: translateY(-2px);
+}
+
+
+/* Teçhizatlar bölümünü düzenli bir içerik alanına dönüştürüyoruz. */
+.techizat-bolumu {
+    margin-top: 55px;
+    padding-top: 35px;
+
+    border-top: 1px solid var(--kenarlik-renk);
+}
+
+/* Teçhizat bölümünün bilgilendirme kartı. */
+.techizat-bilgi-karti {
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #162B35,
+            #203944
+        );
+
+    border: 1px solid var(--kenarlik-renk);
+    border-radius: 13px;
+}
+
+/* Teçhizat simgesi için dekoratif alan. */
+.techizat-simge {
+    color: var(--vurgu-renk);
+    font-size: 30px;
+}
+
+.techizat-bilgi-karti h3 {
+    margin: 10px 0;
+
+    color: var(--ana-yazi);
+    font-size: 18px;
+}
+
+.techizat-bilgi-karti p {
+    margin-bottom: 0;
+
+    color: var(--ikincil-yazi);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Ana sayfanın alt bilgi alanı. */
+.ana-footer {
+    padding: 25px 5%;
+
+    background-color: var(--panel-renk);
+    border-top: 1px solid var(--kenarlik-renk);
+
+    text-align: center;
+}
+
+.ana-footer p {
+    margin: 0 0 5px;
+
+    color: var(--vurgu-renk);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ana-footer span {
+    color: var(--ikincil-yazi);
+    font-size: 12px;
+}
+
+
+/* Tablet ekranları için ana sayfa düzeni. */
+@media (max-width: 850px) {
+
+    .ana-sayfa {
+        width: 94%;
+    }
+
+    .ana-hero {
+        padding: 32px 27px;
+    }
+
+    .ana-harita-bolumu .harita-kontrolleri {
+        justify-content: flex-start;
+    }
+
+}
+
+
+/* Telefon ekranları için ana sayfa düzeni. */
+@media (max-width: 600px) {
+
+    .ana-sayfa {
+        width: 94%;
+        margin: 20px auto 40px;
+    }
+
+    .ana-hero {
+        min-height: auto;
+        padding: 28px 21px;
+    }
+
+    .ana-hero::after {
+        right: -120px;
+        top: -130px;
+    }
+
+    .ana-hero-aciklama {
+        font-size: 14px;
+    }
+
+    .ana-tarih-bolumu {
+        padding: 18px;
+    }
+
+    .ana-tarih-bolumu .tarih-form {
+        align-items: stretch;
+    }
+
+    .ana-zaman-bolumu {
+        padding: 18px;
+    }
+
+    .ana-zaman-bolumu .zaman-cizelgesi-baslik {
+        align-items: flex-start;
+    }
+
+    .ana-harita-bolumu {
+        margin-top: 32px;
+    }
+
+    .ana-harita-bolumu .harita-kontrolleri {
+        display: flex;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .ana-harita-bolumu .harita-kontrolleri select {
+        width: 100%;
+    }
+
+    .ana-harita-bolumu .kutu {
+        padding: 7px;
+    }
+
+    .ana-harita-bolumu #ulke-bilgisi {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .techizat-bolumu {
+        margin-top: 38px;
+        padding-top: 25px;
+    }
+
+}
